@@ -40,6 +40,19 @@ Founder Reports/                  Events/  → one sub-folder per event
 
 ---
 
+## Web editions (publication rebuilt as a full web page)
+
+A PDF publication can get a web edition: the same analysis as a readable, crawlable article with native charts, FAQ, glossary and interactive parts. First one: HF Newsletter (28), `/newsletters/hf-can-nvidia-keep-its-customers` (December 2026).
+
+- Data: one file per edition in `src/data/webEditions/<publication id>.js`, registered in `src/data/webEditions/index.js`. The id must equal the id the Drive sync gives the PDF (`<department>-<slugified title>`, max 60 characters), so name the Drive file to match (for #28: `2026-12 Can Nvidia Keep Its Customers.pdf` in Hedge Funds/Newsletters).
+- Until the PDF is in Drive, the edition's `publication` fallback stands in (no PDF buttons); once the sync adds the entry, Drive wins automatically (`src/lib/publications.js`).
+- Rendering: `src/components/web-edition/` (shell, block types `p`, `h3`, `callout`, `list`, `stats`, `timeline`, `table`, `chart`, `model`, `chips`, `systolic`). Charts are inline SVG with real text and a data table; the 3D chip viewer loads three.js lazily behind a poster image.
+- SEO: `pageMetadata.js` uses the edition's `seo` block (title, description, per page OG image), adds `article:*` meta, a NewsArticle + FAQPage + DefinedTermSet + BreadcrumbList graph, and a markdown alternate at `<page>.md` (noindex, canonical to the page) for AI assistants.
+- Rules: figures verbatim from the PDF or a listed source, no dashes in prose, corrections against the PDF listed in `corrections` and mirrored in the PDF.
+- Assets: `public/newsletters/web/<edition>/` (webp posters, `og.jpg` 1200x630).
+
+---
+
 ## Adding New Team Members
 
 1. Save the headshot to `public/team/` with a URL-safe filename: `firstname-lastname.jpg` (no spaces). Use `scripts/process-headshots.py` so the eyes line up with everyone else's, then `scripts/uniform-background.py <slug>` so the photo gets the shared grey background (every team photo has it since November 2026). Bump `PHOTO_VERSION` in `src/components/about/TeamMemberCard.jsx` when you replace an existing photo, so browsers fetch the new one.

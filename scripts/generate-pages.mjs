@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { getHeadTags, siteOrigin, sitePages } from "../src/data/pageMetadata.js";
 import { libraries, textPath } from "../src/lib/publications.js";
+import { webEditionMarkdown } from "../src/lib/webEditionMarkdown.js";
 
 // Server bundle from `vite build --ssr src/entry-server.jsx` (see package.json).
 const { render } = await import("../dist-ssr/entry-server.js");
@@ -24,7 +25,7 @@ function renderTags(path) {
 }
 
 async function publicationText(page) {
-  if (!page.publication) return null;
+  if (!page.publication || page.edition) return null;
   const url = textPath(page.publication.libraryKey, page.publication.item.id);
   try {
     const data = JSON.parse(await readFile(new URL(`../public${url}`, import.meta.url), "utf8"));
@@ -47,9 +48,15 @@ for (const page of sitePages) {
   if (page.path === "/") {
     html = html.replace("</head>", '  <link rel="preload" as="image" href="/london-skyline.avif" type="image/avif" fetchpriority="high" />\n  </head>');
   }
+  if (page.preloadImage) {
+    html = html.replace("</head>", `  <link rel="preload" as="image" href="${escape(page.preloadImage)}" fetchpriority="high" media="(min-width: 1024px)" />\n  </head>`);
+  }
   const output = new URL(`../dist${page.path === "/" ? "/index" : page.path}.html`, import.meta.url);
   await mkdir(dirname(fileURLToPath(output)), { recursive: true });
   await writeFile(output, html);
+  if (page.edition) {
+    await writeFile(new URL(`../dist${page.path}.md`, import.meta.url), webEditionMarkdown(page.edition, `${siteOrigin}${page.path}`));
+  }
 }
 
 // Custom 404: static fallback content, replaced by the app once it loads.

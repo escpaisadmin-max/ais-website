@@ -120,3 +120,18 @@ body {
     display: none;
   }
 }
+
+/* Web edition article body (no typography plugin in this project) */
+.prose-article > p { margin: 0 0 1.25em; }
+.prose-article > h3 { font-size: 1.4rem; line-height: 1.3; font-weight: 700; color: #1E3360; margin: 2.2em 0 0.6em; }
+.prose-article > ul:not(.not-prose), .prose-article > ol:not(.not-prose) { margin: 0 0 1.25em; padding-left: 1.4em; }
+.prose-article > ul:not(.not-prose) { list-style: disc; }
+.prose-article > ol:not(.not-prose) { list-style: decimal; }
+.prose-article > ul > li, .prose-article > ol > li { margin: 0.4em 0; padding-left: 0.2em; }
+.prose-article > ol > li::marker, .prose-article > ul > li::marker { color: #3E4E62; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+/* Wide interactive blocks break out of the 48rem article column on large screens. */
+@media (min-width: 1024px) {
+  .breakout { position: relative; left: 50%; width: min(64rem, calc(100vw - 4rem)); transform: translateX(-50%); }
+}

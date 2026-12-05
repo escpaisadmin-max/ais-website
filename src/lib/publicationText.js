@@ -24,7 +24,7 @@ export function usePublicationText(url) {
   const [fetched, setFetched] = useState({ url: null, data: null, failed: false });
 
   useEffect(() => {
-    if (ready || fetched.url === url) return undefined;
+    if (!url || ready || fetched.url === url) return undefined;
     let cancelled = false;
     fetch(url)
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
