@@ -1,5 +1,7 @@
 // Plain markdown version of a web edition, served next to the page as <path>.md and linked
 // with rel="alternate" so AI assistants can read the article without running JavaScript.
+import { MODELS, MODEL_ORDER } from "../components/web-edition/chips/chipData.js";
+
 const bn = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(2).replace(/0$/, "")}tn` : `$${Math.round(v)}bn`);
 
 function tableMd({ caption, columns, rows }) {
@@ -24,6 +26,7 @@ function blockMd(block, edition) {
       const m = edition.scenarios;
       return `${tableMd({ caption: `2030 scenarios against the ${m.priceDate} price of $${m.priceUsd}`, columns: ["Case", "Market", "Nvidia share", "Gross margin", "Nvidia AI chip revenue", "Revenue needed to justify the price"], rows: m.cases.map((c) => [c.label, bn(c.market), `${c.share}%`, `${c.margin}%`, bn((c.market * c.share) / 100), bn(c.required)]) })}${m.method}\n`;
     }
+    case "chips": return `${MODEL_ORDER.map((key) => { const m = MODELS[key]; return [`**${m.longLabel}** (illustrative, not to scale). ${m.summary}`, "", ...m.parts.map((part) => `- **${part.name}**: ${part.description}`), ""].join("\n"); }).join("\n")}`;
     default: return "";
   }
 }
