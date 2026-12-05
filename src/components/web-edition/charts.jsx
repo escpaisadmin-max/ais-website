@@ -188,7 +188,6 @@ export function PriceIndexChart({ chart, prices, events = [], id }) {
   };
 
   const markers = events.filter((e) => idx(e.date) >= 0);
-  const tableRows = dates.map((d, i) => [d, ...order.map((k) => rebased[k][i][2].toFixed(2))]);
 
   return (
     <ChartFrame
@@ -196,7 +195,6 @@ export function PriceIndexChart({ chart, prices, events = [], id }) {
       title={chart.title}
       subtitle={chart.subtitle}
       source={chart.source}
-      table={<DataTable caption="Daily closing prices, US$" columns={["Date", ...order.map((k) => `${chart.labels[k]} ($)`)]} rows={tableRows} />}
     >
       <div className="relative" ref={ref}>
         <svg
@@ -259,8 +257,12 @@ export function PriceIndexChart({ chart, prices, events = [], id }) {
         )}
       </div>
       {markers.length > 0 && (
-        <ol className="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-xs font-sans text-ais-slate">
-          {markers.map((e, n) => <li key={e.date}><span className="font-semibold text-ais-navy">{n + 1}. {fmtDate(e.date)}</span> {e.label}</li>)}
+        <ol className="mt-4 sm:columns-2 gap-x-8 text-xs font-sans text-neutral-700 space-y-1">
+          {markers.map((e, n) => (
+            <li key={e.date} className="break-inside-avoid">
+              <span className="font-semibold text-neutral-900">{n + 1}. {fmtDate(e.date)}</span> {e.label}
+            </li>
+          ))}
         </ol>
       )}
     </ChartFrame>

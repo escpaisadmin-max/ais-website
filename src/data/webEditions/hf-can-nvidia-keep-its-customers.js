@@ -1,7 +1,7 @@
 // Web edition of HF Newsletter (28), 5 December 2026: "Jensen is back, but can Nvidia keep its customers?"
-// Text follows the PDF. Web only additions: key takeaways, the "How AI chips work" explainer,
-// FAQ, glossary, interactive charts and the scenario explorer. Corrections against the PDF are
-// listed in `corrections` so the PDF can be brought in line.
+// Text follows the PDF. Web only additions: key takeaways, FAQ, glossary, interactive charts
+// and the scenario explorer. Corrections against the PDF are listed in `corrections` so the
+// PDF can be brought in line.
 // Rules: no dashes as punctuation in prose; every figure traces to the PDF or to `sources`.
 
 import prices from "./hf-28-prices.js";
@@ -34,7 +34,7 @@ export default {
   dateModified: "2026-12-05",
   displayDate: "5 December 2026",
   dataAsOf: "Market data to the 4 December 2026 close",
-  readingMinutes: 12,
+  readingMinutes: 10,
   heroImage: {
     src: `${base}/gpu-package.webp`,
     width: 1600,
@@ -104,31 +104,10 @@ export default {
       eyebrow: "2 · The franchise",
       title: "How Nvidia makes its money",
       blocks: [
-        { type: "stats", items: [
-          { value: "$115.8bn", label: "Q3 FY27 revenue", note: "+103% year on year" },
-          { value: "$107.6bn", label: "Data Center revenue", note: "93% of total, +110%" },
-          { value: "74.8%", label: "Gross margin", note: "73.4% a year earlier" },
-          { value: "14 · 11 · 11", label: "Revenue share of the three largest direct customers, %", note: "Names not disclosed" },
-        ], source: "nvidia-q3" },
         { type: "p", text: "Nvidia long ago outgrew its roots in gaming chips to become the default supplier of AI computing infrastructure, selling graphics processing units (GPUs), networking gear and full data center racks. In Q3 FY27, revenue doubled (+103% year on year) to $115.8bn. Data Center alone brought in $107.6bn, up 110% and accounting for 93% of the business." },
         { type: "p", text: "Margins are just as unusual for a hardware maker. Gross margin reached 74.8% in Q3, up from 73.4% a year earlier on a richer mix of Blackwell Ultra systems, meaning Nvidia pockets nearly three quarters of every revenue dollar after direct manufacturing costs. Insatiable compute demand, tight integration between hardware and software, and the rollout of its next generation Vera Rubin platform (generally available on AWS from 1 December) have so far kept pricing power intact." },
         { type: "p", text: "The catch is who writes the cheques. Three direct customers accounted for 14%, 11% and 11% of Q3 revenue (36% combined). Nvidia withholds their names, yet the big cloud hyperscalers (Microsoft, Google, Amazon and Meta) dominate AI capex, and every one of them is designing silicon to cut its Nvidia bill." },
         { type: "p", text: "What keeps them from walking away is CUDA, Nvidia's software platform and developer libraries. Most AI models and engineering workflows were built on CUDA first; switching to rival silicon means rewriting code, re-tuning performance and accepting operational risk. Cheaper hardware alone rarely clears that bar." },
-      ],
-    },
-    {
-      id: "how-ai-chips-work",
-      nav: "How AI chips work",
-      eyebrow: "Explainer · web edition only",
-      title: "GPUs vs custom silicon: why architecture drives margins",
-      intro: "To see where Nvidia's moat holds and where it leaks, you only need one distinction: a general-purpose chip that can run anything, versus a stripped-down chip designed for a single task.",
-      blocks: [
-        { type: "h3", text: "Inside the package: where the cost and bottlenecks sit" },
-        { type: "p", text: "Running large AI models is constrained as much by moving data into the processor as by the math itself. Both Nvidia's GPUs and hyperscalers' custom chips therefore place vertical stacks of high bandwidth memory (HBM) millimetres from the compute silicon, wired together through a thin silicon base (an interposer) packaged by TSMC. Because both camps rely on the same memory suppliers and TSMC's packaging lines, custom silicon does not escape the supply chain; its savings come from the chip design itself and from cutting out Nvidia's markup. Use the 3D view below to compare both packages." },
-        { type: "chips" },
-        { type: "h3", text: "Flexibility versus unit cost" },
-        { type: "p", text: "A GPU spreads work across thousands of small programmable cores, backed by CUDA. That makes it ideal for frontier model training, where researchers constantly change architectures and care more about speed to market than shaving cents off power bills. An application-specific integrated circuit (ASIC), such as Google's TPU or Amazon's Trainium, strips out general-purpose circuitry and dedicates most of its silicon to matrix multiplication. It is harder to programme and less flexible, but once a model is trained and served to millions of users (inference), workloads stabilise and buyers obsess over cost per token. Paying TSMC and a co-design partner near production cost instead of paying Nvidia a 75% gross margin turns inference into the real competitive battleground." },
-        { type: "table", ref: "gpuVsAsic" },
       ],
     },
     {
@@ -327,9 +306,17 @@ export default {
     { term: "HBM (high bandwidth memory)", def: "Vertical stacks of memory chips wired right beside the processor. Because AI models spend much of their time waiting on data, HBM is both a technical bottleneck and one of the priciest parts of an AI chip." },
     { term: "Interposer", def: "A thin silicon layer carrying thousands of microscopic connections between the processor and its memory stacks. TSMC's CoWoS packaging lines for these interposers remain a key supply choke point for Nvidia and its rivals alike." },
     { term: "CUDA", def: "Nvidia's proprietary programming platform and software libraries. Because most AI code was written for CUDA first, switching to rival hardware carries heavy engineering costs." },
+    { term: "PyTorch", def: "The open-source software framework most AI researchers use to write and train models. Native support on non-Nvidia chips, such as Google's TorchTPU, lowers the cost of moving off CUDA." },
     { term: "Training and inference", def: "Training teaches an AI model from vast datasets; inference runs the finished model to answer user queries. Training rewards flexibility, whereas inference is an ongoing operating expense judged ruthlessly on cost per token." },
+    { term: "Tokens", def: "The chunks of text (roughly three quarters of a word in English) that language models read and generate. AI inference economics are priced per million input and output tokens." },
     { term: "Hyperscaler", def: "One of the giant cloud and internet operators (Microsoft, Google, Amazon and Meta) whose capital budgets fund most of the world's AI infrastructure." },
+    { term: "Neocloud", def: "A specialist cloud provider built specifically to rent out AI chip clusters, such as CoreWeave, Nebius and Crusoe, often financed heavily with debt backed by Nvidia GPUs." },
+    { term: "Capex (capital expenditure)", def: "Long-term spending on physical assets such as data centers, servers and chips. Hyperscaler capex budgets are the single best leading indicator of Nvidia's revenue." },
+    { term: "Gross margin", def: "Revenue left over after direct manufacturing costs, expressed as a percentage of sales. At nearly 75%, Nvidia earns software-like margins on physical silicon." },
     { term: "Forward P/E", def: "A company's share price divided by consensus analyst earnings estimates for the next twelve months, the quickest gauge of how much future profit investors are willing to pay for." },
+    { term: "Exit multiple", def: "The valuation multiple (such as 12x or 20x earnings) assumed at the end of a multi-year forecast to estimate what a business will be worth at that future date." },
+    { term: "Discount rate", def: "The annual return investors demand to hold a risky asset, used to translate future cash flows into today's dollars. Higher risk means a higher discount rate and a lower present value." },
+    { term: "Short selling and mark-to-market", def: "Short sellers borrow and sell shares betting the price will fall. Mark-to-market gains or losses measure their paper profit or loss at current market prices before positions are closed." },
     { term: "13F filing", def: "A quarterly SEC disclosure of US-listed long equity holdings by institutional managers running more than $100m. Filed up to 45 days after quarter end, it shows who held a stock entering a move, not who sold into it." },
     { term: "NT 10-Q", def: "An SEC notice that a company cannot file its quarterly financial report on time, granting a brief grace period and flagging the underlying reason (in Nvidia's case, material weaknesses in internal controls)." },
   ],

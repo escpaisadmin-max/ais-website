@@ -4,7 +4,6 @@
 // and AI assistants read the whole piece. Heavy parts (the 3D chip viewer) load lazily.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Tag from "../ui/Tag";
 import { trackGoal } from "../../lib/analytics.js";
 import { divisionFor, libraries, publicationPath } from "../../lib/publications.js";
 import { DotPlot, FallbackFigure, PriceIndexChart } from "./charts.jsx";
@@ -63,8 +62,8 @@ function Timeline({ events }) {
       {events.map((e) => (
         <li key={e.date} className="relative">
           <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-ais-navy" aria-hidden="true" />
-          <p className="font-sans text-xs uppercase tracking-wider text-ais-slate"><time dateTime={e.date}>{fmtDay(e.date)}</time> · {e.label}</p>
-          <p className="text-ais-navy/85 leading-relaxed">{e.text}</p>
+          <p className="font-sans text-xs uppercase tracking-wider text-neutral-600"><time dateTime={e.date}>{fmtDay(e.date)}</time> · {e.label}</p>
+          <p className="text-neutral-900 leading-relaxed">{e.text}</p>
         </li>
       ))}
     </ol>
@@ -83,8 +82,8 @@ function Table({ table }) {
           {table.rows.map((row) => (
             <tr key={row[0]} className="align-top">
               {row.map((cell, i) => i === 0
-                ? <th key={i} scope="row" className="py-2.5 pr-4 border-b border-ais-silver/70 font-semibold text-ais-navy">{cell}</th>
-                : <td key={i} className="py-2.5 pr-4 border-b border-ais-silver/70 text-ais-navy/80 leading-snug">{cell}</td>)}
+                ? <th key={i} scope="row" className="py-2.5 pr-4 border-b border-ais-silver/70 font-semibold text-neutral-950">{cell}</th>
+                : <td key={i} className="py-2.5 pr-4 border-b border-ais-silver/70 text-neutral-800 leading-snug">{cell}</td>)}
             </tr>
           ))}
         </tbody>
@@ -144,14 +143,14 @@ function Block({ block, edition }) {
   }
 }
 
-const prose = "prose-article text-[1.0625rem] md:text-lg leading-[1.75] text-ais-navy/90";
+const prose = "prose-article text-[1.0625rem] md:text-lg leading-[1.75] text-neutral-900";
 
 function Section({ section, edition }) {
   return (
     <section id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-32 py-12 border-t border-ais-silver/50 first:border-t-0">
-      {section.eyebrow && <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-ais-slate mb-3">{section.eyebrow}</p>}
+      {section.eyebrow && <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-3">{section.eyebrow}</p>}
       <h2 id={`${section.id}-title`} className="text-3xl md:text-[2.1rem] font-bold text-ais-navy leading-tight mb-5">{section.title}</h2>
-      {section.intro && <p className="text-xl text-ais-navy/75 leading-relaxed mb-6">{section.intro}</p>}
+      {section.intro && <p className="text-xl text-neutral-700 leading-relaxed mb-6">{section.intro}</p>}
       <div className={prose}>
         {section.blocks.map((block, i) => <Block key={i} block={block} edition={edition} />)}
       </div>
@@ -166,6 +165,7 @@ export default function WebEdition({ item, edition, libraryKey }) {
   const navItems = [
     ...edition.sections.map((s) => [s.id, s.nav]),
     ["faq", "FAQ"],
+    ["glossary", "Glossary"],
     ["sources", "Sources"],
   ];
 
@@ -174,23 +174,26 @@ export default function WebEdition({ item, edition, libraryKey }) {
       <header className="bg-ais-ice/40 border-b border-ais-silver/50">
         <div className="max-w-6xl mx-auto px-6 pt-10 pb-12 grid lg:grid-cols-[1.15fr_1fr] gap-10 items-center">
           <div>
-            <nav aria-label="Breadcrumb" className="text-sm text-ais-gray mb-6 font-sans">
+            <nav aria-label="Breadcrumb" className="text-sm text-neutral-600 mb-6 font-sans">
               <ol className="flex flex-wrap gap-2">
                 <li><Link to="/" className="hover:text-ais-navy">Home</Link> /</li>
                 <li><Link to={library.route} className="hover:text-ais-navy">{library.listLabel}</Link> /</li>
-                <li aria-current="page" className="text-ais-navy">{item.title}</li>
+                <li aria-current="page" className="text-neutral-900">{item.title}</li>
               </ol>
             </nav>
-            <div className="flex flex-wrap items-center gap-2 mb-5 text-sm text-ais-gray font-sans">
-              {division && <Tag label={division.name} type={item.department} />}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-5 text-xs uppercase tracking-[0.14em] text-neutral-600 font-sans font-medium">
+              {division && <span className="text-ais-navy font-semibold">{division.name}</span>}
+              {division && <span aria-hidden="true">&middot;</span>}
               <span>{edition.issueLabel}</span>
-              <span>&middot; <time dateTime={edition.datePublished}>{edition.displayDate}</time></span>
-              <span>&middot; {edition.readingMinutes} min read</span>
+              <span aria-hidden="true">&middot;</span>
+              <time dateTime={edition.datePublished}>{edition.displayDate}</time>
+              <span aria-hidden="true">&middot;</span>
+              <span>{edition.readingMinutes} min read</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-ais-navy leading-[1.1] mb-5">{edition.headline}</h1>
-            <p className="text-xl text-ais-navy/80 leading-relaxed">{edition.dek}</p>
-            <p className="text-sm text-ais-gray mt-5 font-sans">
-              By {edition.authors.map((a) => a.name).join(", ").replace(/, ([^,]*)$/, " and $1")}, the {division?.name || "AIS"} team of the ESCP Alternative Investment Society. {edition.dataAsOf}.
+            <p className="text-xl text-neutral-800 leading-relaxed">{edition.dek}</p>
+            <p className="text-sm text-neutral-600 mt-5 font-sans">
+              {division?.name || "AIS"} Team &middot; {edition.dataAsOf}
             </p>
             <PdfButtons item={item} library={library} />
           </div>
@@ -208,24 +211,14 @@ export default function WebEdition({ item, edition, libraryKey }) {
             </div>
           )}
         </div>
-        <div className="max-w-6xl mx-auto px-6 pb-10">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {edition.keyFigures.map((f) => (
-              <div key={f.label} className="flex flex-col border-t-2 border-ais-navy pt-3">
-                <dd className="order-1 text-3xl font-bold text-ais-navy tabular-nums">{f.value}</dd>
-                <dt className="order-2 text-sm text-ais-navy/75 mt-1 leading-snug font-sans">{f.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </div>
       </header>
 
       <SectionNav items={navItems} />
 
       <div className="max-w-3xl mx-auto px-6">
-        <section aria-labelledby="takeaways-title" className="my-12 rounded-xl border border-ais-silver/80 p-6 md:p-8">
-          <h2 id="takeaways-title" className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-ais-slate mb-4">Key takeaways</h2>
-          <ul className="space-y-3 text-ais-navy/90 leading-relaxed list-disc pl-5 marker:text-ais-periwinkle">
+        <section aria-labelledby="takeaways-title" className="my-10 border-y border-neutral-300 py-7">
+          <h2 id="takeaways-title" className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-4">Key takeaways</h2>
+          <ul className="space-y-3 text-neutral-900 leading-relaxed list-disc pl-5 marker:text-neutral-400">
             {edition.takeaways.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </section>
@@ -233,16 +226,16 @@ export default function WebEdition({ item, edition, libraryKey }) {
         {edition.sections.map((section) => <Section key={section.id} section={section} edition={edition} />)}
 
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-32 py-12 border-t border-ais-silver/50">
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-ais-slate mb-3">Questions</p>
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-3">Questions</p>
           <h2 id="faq-title" className="text-3xl font-bold text-ais-navy mb-6">Frequently asked questions</h2>
           <div className="divide-y divide-ais-silver/70 border-y border-ais-silver/70">
             {edition.faq.map((f) => (
               <details key={f.q} className="group py-4" open>
-                <summary className="cursor-pointer list-none flex justify-between gap-4 text-lg font-semibold text-ais-navy">
+                <summary className="cursor-pointer list-none flex justify-between gap-4 text-lg font-semibold text-neutral-950">
                   <h3 className="text-lg font-semibold">{f.q}</h3>
-                  <span className="font-sans text-ais-slate group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                  <span className="font-sans text-neutral-500 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
                 </summary>
-                <p className="mt-2 text-ais-navy/85 leading-relaxed">{f.a}</p>
+                <p className="mt-2 text-neutral-900 leading-relaxed">{f.a}</p>
               </details>
             ))}
           </div>
@@ -253,8 +246,8 @@ export default function WebEdition({ item, edition, libraryKey }) {
           <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
             {edition.glossary.map((g) => (
               <div key={g.term} id={`term-${g.term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`}>
-                <dt className="font-semibold text-ais-navy">{g.term}</dt>
-                <dd className="text-ais-navy/80 leading-relaxed mt-1 text-[0.97rem]">{g.def}</dd>
+                <dt className="font-semibold text-neutral-950">{g.term}</dt>
+                <dd className="text-neutral-800 leading-relaxed mt-1 text-[0.97rem]">{g.def}</dd>
               </div>
             ))}
           </dl>
@@ -263,18 +256,18 @@ export default function WebEdition({ item, edition, libraryKey }) {
         <section id="sources" aria-labelledby="sources-title" className="scroll-mt-32 py-12 border-t border-ais-silver/50">
           <h2 id="sources-title" className="text-3xl font-bold text-ais-navy mb-6">Sources and method</h2>
           {edition.sources.length > 0 && (
-            <ol className="space-y-2 text-sm font-sans text-ais-navy/85 list-decimal pl-5">
+            <ol className="space-y-2 text-sm font-sans text-neutral-800 list-decimal pl-5">
               {edition.sources.map((s) => (
                 <li key={s.id} id={`source-${s.id}`}>
                   {s.url ? <a href={s.url} className="text-ais-navy underline decoration-ais-periwinkle underline-offset-2 hover:decoration-ais-navy" rel="noopener" target="_blank">{s.title}</a> : s.title}
-                  {s.publisher && <span className="text-ais-gray">, {s.publisher}</span>}
-                  {s.date && <span className="text-ais-gray">, {s.date}</span>}
+                  {s.publisher && <span className="text-neutral-600">, {s.publisher}</span>}
+                  {s.date && <span className="text-neutral-600">, {s.date}</span>}
                 </li>
               ))}
             </ol>
           )}
-          <p className="mt-6 text-sm text-ais-navy/75 leading-relaxed">{edition.scenarios.method}</p>
-          <p className="mt-4 text-sm text-ais-gray leading-relaxed">{edition.disclaimer}</p>
+          <p className="mt-6 text-sm text-neutral-700 leading-relaxed">{edition.scenarios.method}</p>
+          <p className="mt-4 text-sm text-neutral-600 leading-relaxed">{edition.disclaimer}</p>
         </section>
 
         <section aria-labelledby="authors-title" className="py-12 border-t border-ais-silver/50">
