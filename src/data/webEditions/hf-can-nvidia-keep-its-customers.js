@@ -89,7 +89,7 @@ export default {
     {
       id: "what-happened",
       nav: "What happened",
-      eyebrow: "1 · Introduction",
+      eyebrow: "1. Introduction",
       title: "Two months that cost Nvidia over 40% of its value",
       blocks: [
         { type: "p", text: "Even before its boardroom crisis erupted, Nvidia's shares had been sliding from their early October peak as investors questioned whether hyperscalers were overspending on AI infrastructure. On 12 November 2026, the sell-off turned acute when Nvidia announced the immediate resignation of Jensen Huang as chief executive, president and director. His exit followed reports of extramarital affairs, including one with Alice Huang, a former executive at Singapore cloud operator Megaspeed whom US officials, according to The New York Times, suspected of ties to Chinese intelligence (US agencies reportedly differed on the assessment, and Nvidia has called earlier chip-diversion claims against Megaspeed debunked). Five days later, Nvidia reported record quarterly revenue of $115.8bn. The shares kept falling anyway, a blunt reminder of how tightly the market ties Nvidia's value to its founder." },
@@ -101,7 +101,7 @@ export default {
     {
       id: "franchise",
       nav: "The franchise",
-      eyebrow: "2 · The franchise",
+      eyebrow: "2. The franchise",
       title: "How Nvidia makes its money",
       blocks: [
         { type: "p", text: "Nvidia long ago outgrew its roots in gaming chips to become the default supplier of AI computing infrastructure, selling graphics processing units (GPUs), networking gear and full data center racks. In Q3 FY27, revenue doubled (+103% year on year) to $115.8bn. Data Center alone brought in $107.6bn, up 110% and accounting for 93% of the business." },
@@ -113,7 +113,7 @@ export default {
     {
       id: "challengers",
       nav: "The challengers",
-      eyebrow: "3 · The challengers",
+      eyebrow: "3. The challengers",
       title: "Nvidia's biggest customers are building their own chips",
       blocks: [
         { type: "p", text: "The economics behind custom silicon are straightforward. By our estimate, roughly 60% of AI data center capex currently flows to Nvidia, which converts about 45% of total data center capex into its own gross profit. For hyperscalers spending tens of billions a year, financing a supplier's 75% gross margin is an obvious target." },
@@ -132,7 +132,7 @@ export default {
     {
       id: "shock",
       nav: "The shock",
-      eyebrow: "4 · The shock and the positioning",
+      eyebrow: "4. The shock and the positioning",
       title: "A three step sell-off and a fragile rebound",
       blocks: [
         { type: "p", text: "On 6 October 2026, Nvidia closed at an all-time high of $239.24. Roughly six and a half weeks later, nearly half its market value was gone after three successive blows: a post-midterm chip sell-off (-9.3% on 5 November), a governance crisis (a board probe on 8 November followed by Mr Huang's resignation on 12 November), and reports of an SEC accounting probe on 20 November that drove shares down 14% to $125.53 despite record Q3 earnings three days earlier, wiping out roughly $2.7tn in market value." },
@@ -147,7 +147,7 @@ export default {
     {
       id: "outlook",
       nav: "2030 scenarios",
-      eyebrow: "5 · Five year outlook",
+      eyebrow: "5. Five year outlook",
       title: "What Nvidia's share price implies for 2030",
       blocks: [
         { type: "p", text: "To separate the governance shock from long-term fundamentals, we built three 2030 scenarios anchored on the size of the AI chip market and Nvidia's share of it. Stripping out networking and other segments, Nvidia's AI accelerator sales are tracking roughly $314bn this year. At an estimated 80% revenue share (matching Goldman Sachs's 79% forecast for 2026, and distinct from Epoch AI's 62.5% compute-addition share above), the AI chip market sits near $390bn today." },
@@ -167,7 +167,7 @@ export default {
     {
       id: "conclusion",
       nav: "Conclusion",
-      eyebrow: "6 · Conclusion",
+      eyebrow: "6. Conclusion",
       title: "Nvidia will keep its customers; defending its margins is the real fight",
       blocks: [
         { type: "p", text: "Nvidia is unlikely to lose its biggest customers outright, especially in frontier model training, as AWS's simultaneous rollout of Vera Rubin alongside Trainium3 and Trainium4 illustrates. The real pressure falls on its 75% gross margin as predictable inference workloads shift onto custom silicon. Our bear case (45% of $800bn) yields $360bn in chip sales at a 60% margin; our base case reaches $690bn (60% of $1.15tn, 68% margin) and bull reaches $1.05tn (70% of $1.5tn, 73%). At $138.81, the stock implies just 28% base case share at 20x (45% at 12x), leaving only our bear case underwater. November's CEO shock has hardened into an active controls and compliance overhang; over the next two years, margins against external TPUs, Trainium4 in the second half of 2027, Maia 300 and MTIA will show whether the business cracks too." },

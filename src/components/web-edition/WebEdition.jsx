@@ -62,7 +62,7 @@ function Timeline({ events }) {
       {events.map((e) => (
         <li key={e.date} className="relative">
           <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-ais-navy" aria-hidden="true" />
-          <p className="font-sans text-xs uppercase tracking-wider text-neutral-600"><time dateTime={e.date}>{fmtDay(e.date)}</time> · {e.label}</p>
+          <p className="font-sans text-xs uppercase tracking-wider text-neutral-600"><time dateTime={e.date} className="font-semibold text-neutral-800">{fmtDay(e.date)}</time><span className="mx-2 text-neutral-300" aria-hidden="true">|</span>{e.label}</p>
           <p className="text-neutral-900 leading-relaxed">{e.text}</p>
         </li>
       ))}
@@ -181,20 +181,21 @@ export default function WebEdition({ item, edition, libraryKey }) {
                 <li aria-current="page" className="text-neutral-900">{item.title}</li>
               </ol>
             </nav>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-5 text-xs uppercase tracking-[0.14em] text-neutral-600 font-sans font-medium">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-5 text-xs uppercase tracking-[0.14em] text-neutral-600 font-sans font-medium">
               {division && <span className="text-ais-navy font-semibold">{division.name}</span>}
-              {division && <span aria-hidden="true">&middot;</span>}
+              {division && <span className="text-neutral-300" aria-hidden="true">|</span>}
               <span>{edition.issueLabel}</span>
-              <span aria-hidden="true">&middot;</span>
+              <span className="text-neutral-300" aria-hidden="true">|</span>
               <time dateTime={edition.datePublished}>{edition.displayDate}</time>
-              <span aria-hidden="true">&middot;</span>
+              <span className="text-neutral-300" aria-hidden="true">|</span>
               <span>{edition.readingMinutes} min read</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-ais-navy leading-[1.1] mb-5">{edition.headline}</h1>
             <p className="text-xl text-neutral-800 leading-relaxed">{edition.dek}</p>
-            <p className="text-sm text-neutral-600 mt-5 font-sans">
-              {division?.name || "AIS"} Team &middot; {edition.dataAsOf}
-            </p>
+            <div className="mt-5 font-sans">
+              <p className="text-sm font-medium text-neutral-900">By the {division?.name || "AIS"} Team</p>
+              <p className="text-xs text-neutral-500 mt-0.5">{edition.dataAsOf}</p>
+            </div>
             <PdfButtons item={item} library={library} />
           </div>
           {edition.heroImage && (
@@ -303,7 +304,7 @@ export default function WebEdition({ item, edition, libraryKey }) {
                   {more.map((o) => (
                     <li key={o.id}>
                       <Link to={publicationPath(libraryKey, o.id)} className="text-ais-navy font-semibold hover:underline">{o.title}</Link>
-                      {o.date && <span className="text-sm text-ais-gray font-sans"> &middot; {o.date}</span>}
+                      {o.date && <span className="text-xs text-neutral-500 font-sans ml-2">{o.date}</span>}
                     </li>
                   ))}
                 </ul>
