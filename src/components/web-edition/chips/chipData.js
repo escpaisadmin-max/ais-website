@@ -19,51 +19,51 @@ export const MODELS = {
     longLabel: "GPU (Nvidia Blackwell style)",
     poster: `${POSTER_BASE}/gpu-package.webp`,
     posterAlt:
-      "Exploded 3D illustration of a Blackwell style GPU package: a laminate substrate at the bottom, a silicon interposer above it with a bridge between two die footprints, then two large compute dies tiled with many small identical cores, flanked by eight stacked memory (HBM) towers, and a metal lid lifted off the top.",
+      "Exploded 3D illustration of a Blackwell style GPU package: a circuit substrate at the bottom, a silicon interposer above it connecting two large compute dies, flanked by eight stacked high bandwidth memory (HBM) towers, with a metal heat spreader lifted off the top.",
     summary:
-      "A general purpose accelerator. Two very large dies covered in many small, identical cores, joined so tightly that software sees one GPU, surrounded by stacked memory.",
+      "A general purpose chip built to handle almost any AI workload. Two large compute dies sit next to eight stacks of fast memory, all bound together by Nvidia's CUDA software.",
     parts: [
       {
         id: "lid",
         name: "Heat spreader (lid)",
         description:
-          "A metal cap that spreads heat from the silicon into the cooler pressed on top. Shown lifted off so the chips underneath are visible.",
+          "A metal cap that pulls heat out of the silicon and into the server's cooling plate. Lifted off here to show the chips beneath.",
       },
       {
         id: "sm",
-        name: "Streaming multiprocessors",
+        name: "Parallel compute cores",
         description:
-          "The die surface is tiled with many small, identical cores, each running its own threads. That flexibility is the GPU's strength: graphics, simulation and AI all map onto the same grid, programmed through CUDA.",
+          "Thousands of small, identical cores tiled across the silicon. Because they are programmable through CUDA, the same chip can run graphics, physics simulations, or any new AI architecture.",
       },
       {
         id: "compute",
         name: "Compute dies (two)",
         description:
-          "Each die is about as large as a chipmaker can print in one exposure (the reticle limit), so Blackwell places two side by side. Together they hold 208 billion transistors.",
+          "Nvidia pairs two maximum-sized silicon dies side by side to pack 208 billion transistors into a single package. Software treats the pair as one chip.",
       },
       {
         id: "hbm",
         name: "High bandwidth memory (HBM)",
         description:
-          "Towers of memory chips stacked vertically and placed millimetres from the compute dies, because AI models spend much of their time waiting for data. In Nvidia's DGX B200 server, eight Blackwell GPUs share 1,440 GB of HBM3e with 64 TB/s of combined bandwidth.",
+          "Vertical stacks of memory placed millimetres from the compute dies. Moving model weights is often the main bottleneck in AI, and HBM is one of the costliest parts of the package; an eight-GPU DGX B200 server carries 1,440 GB of HBM3e.",
       },
       {
         id: "link",
         name: "Die to die link",
         description:
-          "A 10 TB/s connection between the two dies, fast enough that they behave as one unified GPU rather than two chips talking over a slow bus.",
+          "A 10 TB/s bridge joining the two compute dies so tightly that they operate as one unified processor rather than two separate chips.",
       },
       {
         id: "interposer",
         name: "Silicon interposer",
         description:
-          "A thin slab of silicon with wiring far finer than any circuit board, carrying the thousands of connections between dies and memory. This style of advanced packaging is often called CoWoS (chip on wafer on substrate).",
+          "A thin silicon base carrying thousands of microscopic connections between the compute dies and the memory stacks. TSMC's CoWoS packaging capacity for these interposers has been one of the tightest supply bottlenecks in the AI boom.",
       },
       {
         id: "substrate",
         name: "Package substrate",
         description:
-          "The layered circuit board everything sits on. It fans power and signals out to a grid of solder balls underneath, which connect the package to the server board.",
+          "The layered base board that delivers power into the chip and connects the whole package to the data center server.",
       },
     ],
   },
@@ -74,57 +74,57 @@ export const MODELS = {
     longLabel: "Custom ASIC (Google TPU style)",
     poster: `${POSTER_BASE}/asic-package.webp`,
     posterAlt:
-      "Exploded 3D illustration of a TPU style custom AI chip: a laminate substrate with link ports along its edges, a silicon interposer, and one compute die whose surface is dominated by four large square matrix multiply units with narrower vector and scalar blocks beside them, flanked by eight stacked memory (HBM) towers.",
+      "Exploded 3D illustration of a TPU style custom AI chip: a circuit substrate with direct chip-to-chip link ports, a silicon interposer, and a compute die dominated by four large matrix math blocks flanked by eight stacked memory (HBM) towers.",
     summary:
-      "A purpose built accelerator. Most of the die is given to a few very large matrix units, the chip links directly to its neighbours, and little area is spent on anything an AI model does not need.",
+      "A single-purpose AI chip. Most of the silicon is dedicated to the matrix multiplication inside neural networks, trading general flexibility for lower cost per query.",
     parts: [
       {
         id: "mxu",
-        name: "Matrix multiply units (MXUs)",
+        name: "Matrix math engines (MXUs)",
         description:
-          "Large square grids of multiply accumulate cells wired as systolic arrays: data passes from cell to cell instead of returning to memory after every step. Google's v6e (Trillium) and TPU7x (Ironwood) use 256 x 256 grids; earlier generations used 128 x 128.",
+          "Large dedicated blocks built solely for multiplying big grids of numbers. Data flows directly from one cell to the next rather than making repeated trips to memory, cutting both power use and cost per token.",
       },
       {
         id: "vector",
         name: "Vector unit",
         description:
-          "Handles the maths that is not matrix multiplication, such as activation functions and softmax, on whole rows of numbers at once.",
+          "Handles the supporting math around a neural network that is not pure matrix multiplication, processing whole rows of numbers in parallel.",
       },
       {
         id: "scalar",
-        name: "Scalar unit",
+        name: "Control unit",
         description:
-          "A small control core that runs control flow and calculates memory addresses, keeping the matrix and vector units fed.",
+          "A compact controller that schedules instructions and fetches data so the large matrix engines stay fed without the overhead of a general-purpose processor.",
       },
       {
         id: "die",
         name: "Compute die",
         description:
-          "One die built for one job: the matrix maths inside neural networks. Shown here as a single die; Ironwood (TPU7x) splits the same design across two chiplets with two TensorCores per chip.",
+          "Silicon stripped down to what neural networks actually require. Less area spent on general-purpose scheduling leaves more room for raw AI math, and the hyperscaler pays manufacturing cost rather than Nvidia's ~75% gross margin.",
       },
       {
         id: "ici",
-        name: "Inter chip interconnect (ICI)",
+        name: "Chip to chip interconnect",
         description:
-          "Dedicated links that wire each TPU straight to its neighbours, so thousands of chips can work as one machine. Ironwood offers 1.2 TB/s of bidirectional ICI bandwidth per chip and pods of up to 9,216 chips.",
+          "Built-in links that wire each TPU directly to its neighbours, allowing Google to string up to 9,216 Ironwood chips together into a single pod without external networking switches.",
       },
       {
         id: "hbm",
         name: "High bandwidth memory (HBM)",
         description:
-          "Stacked memory next to the die, as on the GPU. Ironwood carries 192 GB of HBM per chip at 7.37 TB/s.",
+          "The same stacked memory technology used on Nvidia's GPUs, sitting right next to the die. Each Ironwood TPU carries 192 GB of HBM.",
       },
       {
         id: "interposer",
         name: "Silicon interposer",
         description:
-          "Fine pitch silicon wiring that connects the die to its memory stacks, the same packaging idea the GPU uses.",
+          "Fine silicon wiring linking the compute die to its memory stacks. Custom chips compete with Nvidia for the same advanced packaging lines at TSMC.",
       },
       {
         id: "substrate",
         name: "Package substrate",
         description:
-          "The laminate board that carries power in and the chip's signals out, including the high speed lanes that feed the inter chip links.",
+          "The base board feeding power into the package and routing high-speed signals out to neighbouring chips in the rack.",
       },
     ],
   },
