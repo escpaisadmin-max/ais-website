@@ -151,7 +151,7 @@ function webEditionSchema(page) {
   const url = `${siteOrigin}${page.path}`;
   const entity = ({ type, name, sameAs }) => ({ "@type": type, name, sameAs });
   const words = [
-    ...edition.takeaways,
+    ...(edition.takeaways || []),
     ...edition.sections.flatMap((s) => [s.title, s.intro || "", ...s.blocks.map((b) => b.text || (b.items || []).join(" "))]),
   ].join(" ").split(/\s+/).filter(Boolean).length;
   const division = divisionFor(item);
@@ -197,18 +197,18 @@ function webEditionSchema(page) {
         hasPart: edition.sections.map((s) => ({ "@type": "WebPageElement", name: s.title, url: `${url}#${s.id}` })),
         ...(item.pdfPath ? { encoding: { "@type": "MediaObject", contentUrl: `${siteOrigin}${item.pdfPath}`, encodingFormat: "application/pdf" } } : {}),
       },
-      {
+      ...(edition.faq?.length ? [{
         "@type": "FAQPage",
         "@id": `${url}#faq`,
         isPartOf: { "@id": `${url}#article` },
         mainEntity: edition.faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-      },
-      {
+      }] : []),
+      ...(edition.glossary?.length ? [{
         "@type": "DefinedTermSet",
         "@id": `${url}#glossary`,
         name: `Glossary: ${edition.headline}`,
         hasDefinedTerm: edition.glossary.map(({ term, def }) => ({ "@type": "DefinedTerm", name: term, description: def })),
-      },
+      }] : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

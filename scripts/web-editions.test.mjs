@@ -69,6 +69,7 @@ test("the edition is reachable and has its own head tags", () => {
   assert.ok(description.length >= 120 && description.length <= 160, `description length ${description.length}`);
   assert.ok(tags.some((t) => t.property === "og:image" && t.content.endsWith("/og.jpg")));
   const graph = JSON.parse(tags.find((t) => t.type === "application/ld+json").text)["@graph"];
-  assert.deepEqual(graph.map((node) => [].concat(node["@type"])[0]), ["NewsArticle", "FAQPage", "DefinedTermSet", "BreadcrumbList"]);
+  const expected = ["NewsArticle", ...(nvidia.faq?.length ? ["FAQPage"] : []), ...(nvidia.glossary?.length ? ["DefinedTermSet"] : []), "BreadcrumbList"];
+  assert.deepEqual(graph.map((node) => [].concat(node["@type"])[0]), expected);
   assert.equal(graph[0].author.length, nvidia.authors.length);
 });

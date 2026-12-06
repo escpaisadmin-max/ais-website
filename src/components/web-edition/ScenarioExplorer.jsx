@@ -61,7 +61,7 @@ function Track({ revenue, required, max, label, strong }) {
   );
 }
 
-export default function ScenarioExplorer({ model }) {
+export default function ScenarioExplorer({ model, explorer = true }) {
   const { cases, priceUsd, priceDate } = model;
   const base = cases.find((c) => c.key === "base");
   const [inputs, setInputs] = useState({ market: base.market, share: base.share, margin: base.margin });
@@ -104,7 +104,7 @@ export default function ScenarioExplorer({ model }) {
         <p className="text-xs text-ais-gray mt-3 font-sans">For comparison: Nvidia's AI accelerator sales are tracking about {bn(model.revenue2026)} in 2026 and about {bn(model.outlook2027)} on its 75% growth outlook for next year. Source: {model.source}</p>
       </figure>
 
-      <section aria-labelledby="explorer-title" className="mt-10 rounded-xl border border-ais-silver/80 bg-ais-ice/30 p-6 md:p-8">
+      {explorer && <section aria-labelledby="explorer-title" className="mt-10 rounded-xl border border-ais-silver/80 bg-ais-ice/30 p-6 md:p-8">
         <h3 id="explorer-title" className="text-xl font-bold text-ais-navy mb-1">Build your own 2030</h3>
         <p className="text-sm text-ais-navy/75 mb-5 font-sans">Set the market size, Nvidia's share and its gross margin, and see whether the result covers the {priceDate} price of ${priceUsd}.</p>
         <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Start from a scenario">
@@ -147,7 +147,7 @@ export default function ScenarioExplorer({ model }) {
           <summary className="cursor-pointer text-ais-slate hover:text-ais-navy">How this works</summary>
           <p className="mt-2 leading-relaxed">{model.method}</p>
         </details>
-      </section>
+      </section>}
     </div>
   );
 }

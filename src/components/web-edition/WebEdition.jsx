@@ -133,7 +133,7 @@ function Block({ block, edition }) {
       return <FallbackFigure chart={chart} id={chartId} />;
     }
     case "model":
-      return <ScenarioExplorer model={edition.scenarios} />;
+      return <ScenarioExplorer model={edition.scenarios} explorer={block.explorer !== false} />;
     case "chips":
       return <div className="not-prose my-10 breakout"><ChipExplorer /></div>;
     case "systolic":
@@ -164,15 +164,15 @@ export default function WebEdition({ item, edition, libraryKey }) {
   const more = library.items.filter((o) => o.id !== item.id && o.department === item.department).slice(0, 3);
   const navItems = [
     ...edition.sections.map((s) => [s.id, s.nav]),
-    ["faq", "FAQ"],
-    ["glossary", "Glossary"],
+    ...(edition.faq?.length ? [["faq", "FAQ"]] : []),
+    ...(edition.glossary?.length ? [["glossary", "Glossary"]] : []),
     ["sources", "Sources"],
   ];
 
   return (
     <article className="bg-white">
       <header className="bg-ais-ice/40 border-b border-ais-silver/50">
-        <div className="max-w-6xl mx-auto px-6 pt-10 pb-12 grid lg:grid-cols-[1.15fr_1fr] gap-10 items-center">
+        <div className={`max-w-6xl mx-auto px-6 pt-10 pb-12 ${edition.heroImage ? "grid lg:grid-cols-[1.15fr_1fr] gap-10 items-center" : "max-w-3xl"}`}>
           <div>
             <nav aria-label="Breadcrumb" className="text-sm text-neutral-600 mb-6 font-sans">
               <ol className="flex flex-wrap gap-2">
@@ -217,16 +217,16 @@ export default function WebEdition({ item, edition, libraryKey }) {
       <SectionNav items={navItems} />
 
       <div className="max-w-3xl mx-auto px-6">
-        <section aria-labelledby="takeaways-title" className="my-10 border-y border-neutral-300 py-7">
+        {edition.takeaways?.length > 0 && <section aria-labelledby="takeaways-title" className="my-10 border-y border-neutral-300 py-7">
           <h2 id="takeaways-title" className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-4">Key takeaways</h2>
           <ul className="space-y-3 text-neutral-900 leading-relaxed list-disc pl-5 marker:text-neutral-400">
             {edition.takeaways.map((t) => <li key={t}>{t}</li>)}
           </ul>
-        </section>
+        </section>}
 
         {edition.sections.map((section) => <Section key={section.id} section={section} edition={edition} />)}
 
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-32 py-12 border-t border-ais-silver/50">
+        {edition.faq?.length > 0 && <section id="faq" aria-labelledby="faq-title" className="scroll-mt-32 py-12 border-t border-ais-silver/50">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-3">Questions</p>
           <h2 id="faq-title" className="text-3xl font-bold text-ais-navy mb-6">Frequently asked questions</h2>
           <div className="divide-y divide-ais-silver/70 border-y border-ais-silver/70">
@@ -240,9 +240,9 @@ export default function WebEdition({ item, edition, libraryKey }) {
               </details>
             ))}
           </div>
-        </section>
+        </section>}
 
-        <section id="glossary" aria-labelledby="glossary-title" className="scroll-mt-32 py-12 border-t border-ais-silver/50">
+        {edition.glossary?.length > 0 && <section id="glossary" aria-labelledby="glossary-title" className="scroll-mt-32 py-12 border-t border-ais-silver/50">
           <h2 id="glossary-title" className="text-3xl font-bold text-ais-navy mb-6">Glossary</h2>
           <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
             {edition.glossary.map((g) => (
@@ -252,7 +252,7 @@ export default function WebEdition({ item, edition, libraryKey }) {
               </div>
             ))}
           </dl>
-        </section>
+        </section>}
 
         <section id="sources" aria-labelledby="sources-title" className="scroll-mt-32 py-12 border-t border-ais-silver/50">
           <h2 id="sources-title" className="text-3xl font-bold text-ais-navy mb-6">Sources and method</h2>
