@@ -2,7 +2,8 @@
 // columns of text with the "(1) Introduction" style headings, the PDF's own figures with their
 // captions and sources, and the authors grid. All text is real HTML, so crawlers read it.
 import { trackGoal } from "../../lib/analytics.js";
-import { libraries } from "../../lib/publications.js";
+import { Link } from "react-router-dom";
+import { libraries, publicationPath } from "../../lib/publications.js";
 
 const NAVY = "#0E2841";
 const font = { fontFamily: 'Aptos, "Helvetica Neue", Helvetica, Arial, sans-serif' };
@@ -45,6 +46,7 @@ function PdfButtons({ item, library }) {
 export default function PdfEdition({ item, edition, libraryKey }) {
   const library = libraries[libraryKey];
   const { cover } = edition;
+  const more = library.items.filter((o) => o.id !== item.id && o.department === item.department).slice(0, 4);
 
   return (
     <article className="bg-neutral-100 pb-16" style={font}>
@@ -65,7 +67,7 @@ export default function PdfEdition({ item, edition, libraryKey }) {
           <h1 className="text-4xl md:text-[3.25rem] font-bold leading-[1.12] max-w-3xl">{edition.headline}</h1>
           <div className="mt-10 border-t border-[#F8FCFE]/80 pt-3 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm">
-              {cover.footer}
+              {edition.issueLabel} | <time dateTime={edition.datePublished}>{cover.footer.split("| ")[1] || edition.displayDate}</time>
             </p>
             <img src="/ais-logo-white.svg" alt="ESCP Alternative Investment Society" width="34" height="34" className="h-7 w-auto" />
           </div>
@@ -103,7 +105,9 @@ export default function PdfEdition({ item, edition, libraryKey }) {
                 <li key={a.name} className="flex items-center gap-5">
                   <img src={a.photo} alt="" width="96" height="96" loading="lazy" decoding="async" className="w-24 h-24 object-cover grayscale rounded-md bg-neutral-200" />
                   <div>
-                    <p className="text-[13px] font-bold text-black">{a.name}</p>
+                    <p className="text-[13px] font-bold text-black">
+                      {a.linkedin ? <a href={a.linkedin} rel="author noopener" target="_blank" className="hover:underline">{a.name}</a> : a.name}
+                    </p>
                     <p className="text-[12px] italic text-neutral-700">{a.role}</p>
                   </div>
                 </li>
@@ -128,6 +132,17 @@ export default function PdfEdition({ item, edition, libraryKey }) {
               </ol>
             </details>
             <p className="mt-4">{edition.disclaimer}</p>
+            {more.length > 0 && (
+              <nav aria-label={`More ${cover.tag} newsletters`} className="mt-6">
+                <p className="text-neutral-800 font-semibold">More {cover.tag} newsletters</p>
+                <ul className="mt-2 space-y-1">
+                  {more.map((o) => (
+                    <li key={o.id}><Link to={publicationPath(libraryKey, o.id)} className="underline underline-offset-2 hover:text-black">{o.title}</Link>{o.date && <>, {o.date}</>}</li>
+                  ))}
+                </ul>
+                <p className="mt-2"><Link to={library.route} className="underline underline-offset-2 hover:text-black">All newsletters</Link></p>
+              </nav>
+            )}
           </div>
         </section>
       </div>

@@ -55,8 +55,9 @@ const publicationPages = (libraryKey) => libraries[libraryKey].items.map((item) 
       title: edition.seo.title,
       description: edition.seo.description,
       image: { url: `${siteOrigin}${edition.seo.ogImage}`, type: "image/jpeg", width: 1200, height: 630, alt: edition.seo.ogImageAlt },
-      preloadImage: edition.cover?.src || edition.heroImage?.src,
-      preloadMedia: edition.cover ? null : "(min-width: 1024px)",
+      // A cover image is preloaded by React itself (fetchPriority="high"), so only the hero needs it here.
+      preloadImage: edition.cover ? null : edition.heroImage?.src,
+      preloadMedia: "(min-width: 1024px)",
       lastmod: edition.dateModified,
       edition,
     });
@@ -186,6 +187,7 @@ function webEditionSchema(page) {
           image: `${siteOrigin}${a.photo}`,
           affiliation: { "@id": organization["@id"] },
           worksFor: { "@id": organization["@id"] },
+          ...(a.linkedin ? { sameAs: [a.linkedin], url: a.linkedin } : {}),
         })),
         publisher: organization,
         sourceOrganization: { "@id": organization["@id"] },
