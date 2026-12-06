@@ -26,6 +26,41 @@ function Figure({ block }) {
   );
 }
 
+// The PDF balances its two columns on every page. One long multi-column block on the web would
+// run the left column down the whole article before the right one starts, so the reader has to
+// scroll back up. Instead each section is cut into short "pages" of about PAGE_WORDS words, each
+// its own balanced two-column block, so a left/right pair fits on one screen. Figures sit between
+// pages at full width, as in the PDF.
+const PAGE_WORDS = 380;
+const MIN_TAIL_WORDS = 140;
+const words = (t) => t.split(/\s+/).filter(Boolean).length;
+
+function paginate(blocks) {
+  const out = []; // { type: "page", paras: [] } | { type: "figure", block }
+  let page = null;
+  let count = 0;
+  const close = () => { if (page && page.paras.length) out.push(page); page = null; count = 0; };
+  for (const block of blocks) {
+    if (block.type === "figure") { close(); out.push({ type: "figure", block }); continue; }
+    const w = words(block.text);
+    if (page && count + w > PAGE_WORDS * 1.2) close(); // start a new page rather than overfill this one
+    if (!page) page = { type: "page", paras: [] };
+    page.paras.push(block);
+    count += w;
+    if (count >= PAGE_WORDS) close();
+  }
+  close();
+  // Fold a short last page back into the one before it, unless a figure sits between them.
+  for (let i = out.length - 1; i > 0; i--) {
+    const cur = out[i], prev = out[i - 1];
+    if (cur.type === "page" && prev.type === "page" && cur.paras.reduce((n, b) => n + words(b.text), 0) < MIN_TAIL_WORDS) {
+      prev.paras.push(...cur.paras);
+      out.splice(i, 1);
+    }
+  }
+  return out;
+}
+
 function PdfButtons({ item, library }) {
   if (!item.pdfPath) return null;
   return (
@@ -85,14 +120,20 @@ export default function PdfEdition({ item, edition, libraryKey }) {
         </div>
 
         <div className="px-6 md:px-12 pt-10 pb-6">
-          <div className="pdf-columns text-[15px] leading-[1.5] text-black">
+          <div className="text-[15px] leading-[1.5] text-black">
             {edition.sections.map((section) => (
-              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24">
-                <h2 id={`${section.id}-title`} className="text-[15px] font-bold text-black pdf-keep-with-next">{section.title}</h2>
-                {section.blocks.map((block, i) =>
-                  block.type === "figure"
-                    ? <Figure key={i} block={block} />
-                    : <p key={i} className="mb-[1.2em] text-justify hyphens-auto">{block.text}</p>,
+              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24 mb-[1.2em]">
+                {paginate(section.blocks).map((part, pi) =>
+                  part.type === "figure" ? (
+                    <Figure key={pi} block={part.block} />
+                  ) : (
+                    <div key={pi} className="pdf-columns">
+                      {pi === 0 && <h2 id={`${section.id}-title`} className="text-[15px] font-bold text-black pdf-keep-with-next">{section.title}</h2>}
+                      {part.paras.map((block, i) => (
+                        <p key={i} className="mb-[1.2em] text-justify hyphens-auto">{block.text}</p>
+                      ))}
+                    </div>
+                  ),
                 )}
               </section>
             ))}
