@@ -8,6 +8,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { libraries, textPath, publicationPath } from "../src/lib/publications.js";
+import { webEditionFor } from "../src/data/webEditions/index.js";
 import { siteOrigin, sitePages } from "../src/data/pageMetadata.js";
 
 const root = new URL("../", import.meta.url);
@@ -31,11 +32,17 @@ for (const library of Object.values(libraries)) {
     const id = item.id;
     const page = sitePages.find((p) => p.path === publicationPath(library.key, id));
 
-    if (!item.pdfPath || !existsSync(file(`/public${item.pdfPath}`))) add("error", library.key, id, `reading PDF missing (${item.pdfPath})`, "re-run the Drive sync workflow");
+    // A web edition previewed before its PDF reaches Drive: only remind, the page itself is complete.
+    if (item.pending) {
+      add("warning", library.key, id, "web edition is live without its PDF", "add the PDF to Drive with the name given in the edition's data file");
+    }
+    if (!item.pending && (!item.pdfPath || !existsSync(file(`/public${item.pdfPath}`)))) add("error", library.key, id, `reading PDF missing (${item.pdfPath})`, "re-run the Drive sync workflow");
     if (item.downloadPath && !existsSync(file(`/public${item.downloadPath}`))) add("error", library.key, id, `download PDF missing (${item.downloadPath})`, "re-run the Drive sync workflow");
 
     const textUrl = file(`/public${textPath(library.key, id)}`);
     if (!existsSync(textUrl)) {
+      // Web editions carry their own full text, so the extracted PDF text is optional for them.
+      if (!webEditionFor(id))
       add("error", library.key, id, "text version missing", "run python ops/drive-sync/extract_text.py and commit public/*/text");
     } else if (item.pdfPath && existsSync(file(`/public${item.pdfPath}`))) {
       const text = JSON.parse(readFileSync(textUrl, "utf8"));

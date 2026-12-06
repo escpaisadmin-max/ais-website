@@ -4,6 +4,8 @@ import NotFoundPage from "./NotFoundPage";
 import { trackGoal } from "../lib/analytics.js";
 import { divisionFor, eduNumbers, findPublication, libraries, publicationPath, textPath } from "../lib/publications.js";
 import { usePublicationText } from "../lib/publicationText.js";
+import { webEditionFor } from "../data/webEditions/index.js";
+import WebEdition from "../components/web-edition/WebEdition.jsx";
 
 const MORE_COUNT = 3;
 
@@ -18,9 +20,12 @@ export default function PublicationPage({ library: libraryKey }) {
   const { id } = useParams();
   const library = libraries[libraryKey];
   const item = findPublication(libraryKey, id);
-  const state = usePublicationText(textPath(libraryKey, id));
+  const edition = item ? webEditionFor(item.id) : null;
+  // Web editions carry their own full text, so they don't load the extracted PDF text.
+  const state = usePublicationText(edition ? null : textPath(libraryKey, id));
 
   if (!item) return <NotFoundPage />;
+  if (edition && edition.library === libraryKey) return <WebEdition item={item} edition={edition} libraryKey={libraryKey} />;
 
   const division = divisionFor(item);
   const author = state.data?.author || "";

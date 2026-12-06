@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { newsletters } from "../data/newsletters";
+import { libraries } from "../lib/publications.js";
 import { publicationDepartments as divisions } from "../data/divisions";
 import NewsletterGrid from "../components/newsletters/NewsletterGrid";
 import NewsletterCTA from "../components/newsletters/NewsletterCTA";
@@ -9,7 +9,8 @@ import ScrollReveal from "../components/ui/ScrollReveal";
 export default function NewslettersPage() {
   const [activeFilter, setActiveFilter] = useState("all");
 
-  const sorted = [...newsletters].sort((a, b) => b.issue - a.issue);
+  // Drive entries sort by issue number; a web edition still waiting for its PDF (no issue yet) leads.
+  const sorted = [...libraries.newsletters.items].sort((a, b) => (b.issue ?? Infinity) - (a.issue ?? Infinity));
 
   const filtered =
     activeFilter === "all"

@@ -3,13 +3,21 @@ import { presentations } from "../data/presentations.js";
 import { newsletters } from "../data/newsletters.js";
 import { founderReports } from "../data/founderReports.js";
 import { publicationDepartments } from "../data/divisions.js";
+import { pendingPublications } from "../data/webEditions/index.js";
+
+// A web edition can be previewed before its PDF reaches Drive: until the sync adds an entry
+// with the same id, the edition's own fallback entry stands in. Once Drive has it, Drive wins.
+const withPending = (key, items) => [
+  ...pendingPublications(key).filter((pending) => !items.some((item) => item.id === pending.id)),
+  ...items,
+];
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export const libraries = {
   presentations: {
     key: "presentations",
-    items: presentations,
+    items: withPending("presentations", presentations),
     route: "/presentations",
     folder: "presentations",
     listLabel: "Publications",
@@ -19,7 +27,7 @@ export const libraries = {
   },
   newsletters: {
     key: "newsletters",
-    items: newsletters,
+    items: withPending("newsletters", newsletters),
     route: "/newsletters",
     folder: "newsletters",
     listLabel: "Newsletters",
@@ -29,7 +37,7 @@ export const libraries = {
   },
   founderReports: {
     key: "founderReports",
-    items: founderReports,
+    items: withPending("founderReports", founderReports),
     route: "/founder-report",
     folder: "founder-reports",
     listLabel: "Founder Report",

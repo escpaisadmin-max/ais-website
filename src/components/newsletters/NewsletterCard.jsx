@@ -4,9 +4,11 @@ import { motion } from "framer-motion";
 import Tag from "../ui/Tag";
 import { publicationDepartments as divisions } from "../../data/divisions";
 import { trackGoal } from "../../lib/analytics.js";
+import { webEditionFor } from "../../data/webEditions/index.js";
 
 export default function NewsletterCard({ newsletter }) {
   const division = divisions.find((d) => d.id === newsletter.department);
+  const edition = webEditionFor(newsletter.id);
 
   return (
     <motion.div
@@ -17,7 +19,8 @@ export default function NewsletterCard({ newsletter }) {
       {/* Tags */}
       <div className="flex items-center gap-2 mb-3">
         {division && <Tag label={division.shortName} type={newsletter.department} />}
-        <span className="text-xs text-ais-gray">Issue #{newsletter.issue}</span>
+        {newsletter.issue ? <span className="text-xs text-ais-gray">Issue #{newsletter.issue}</span> : edition && <span className="text-xs text-ais-gray">{edition.issueLabel}</span>}
+        {edition && <span className="text-xs text-ais-navy font-semibold">&middot; Web edition</span>}
         <span className="text-xs text-ais-gray">&middot; {newsletter.date}</span>
       </div>
 
@@ -31,24 +34,35 @@ export default function NewsletterCard({ newsletter }) {
         {newsletter.description}
       </p>
 
-      <p className="text-xs text-ais-gray mb-4 mt-auto">{newsletter.pageCount} pages</p>
+      <p className="text-xs text-ais-gray mb-4 mt-auto">{edition ? `${edition.readingMinutes} min read, interactive charts` : `${newsletter.pageCount} pages`}</p>
 
       {/* Actions */}
       <div className="flex gap-3">
-        <a
-          href={newsletter.pdfPath}
-          className="px-4 py-2 bg-ais-ocean text-white text-sm font-semibold rounded hover:bg-ais-ocean/80 transition-colors"
-        >
-          Read
-        </a>
-        <a
-          href={newsletter.downloadPath || newsletter.pdfPath}
-          download
-          onClick={() => trackGoal("publication_download", { publication_type: "newsletter", publication_id: newsletter.id })}
-          className="px-4 py-2 border border-ais-ocean text-ais-ocean text-sm font-semibold rounded hover:bg-ais-ocean hover:text-white transition-colors"
-        >
-          Download
-        </a>
+        {edition ? (
+          <Link
+            to={publicationPath("newsletters", newsletter.id)}
+            className="px-4 py-2 bg-ais-ocean text-white text-sm font-semibold rounded hover:bg-ais-ocean/80 transition-colors"
+          >
+            Read online
+          </Link>
+        ) : (
+          <a
+            href={newsletter.pdfPath}
+            className="px-4 py-2 bg-ais-ocean text-white text-sm font-semibold rounded hover:bg-ais-ocean/80 transition-colors"
+          >
+            Read
+          </a>
+        )}
+        {newsletter.pdfPath && (
+          <a
+            href={newsletter.downloadPath || newsletter.pdfPath}
+            download
+            onClick={() => trackGoal("publication_download", { publication_type: "newsletter", publication_id: newsletter.id })}
+            className="px-4 py-2 border border-ais-ocean text-ais-ocean text-sm font-semibold rounded hover:bg-ais-ocean hover:text-white transition-colors"
+          >
+            Download
+          </a>
+        )}
       </div>
     </motion.div>
   );
