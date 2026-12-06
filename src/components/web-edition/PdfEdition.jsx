@@ -1,0 +1,136 @@
+// A web edition that looks like its PDF: the cover, the dark page header band, two justified
+// columns of text with the "(1) Introduction" style headings, the PDF's own figures with their
+// captions and sources, and the authors grid. All text is real HTML, so crawlers read it.
+import { trackGoal } from "../../lib/analytics.js";
+import { libraries } from "../../lib/publications.js";
+
+const NAVY = "#0E2841";
+const font = { fontFamily: 'Aptos, "Helvetica Neue", Helvetica, Arial, sans-serif' };
+
+function Figure({ block }) {
+  return (
+    <figure className="pdf-span-all my-8">
+      <figcaption className="text-[13px] font-bold text-black mb-3">{block.caption}</figcaption>
+      <img
+        src={block.src}
+        width={block.width}
+        height={block.height}
+        alt={block.alt}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto"
+      />
+      <p className="text-[11px] italic text-neutral-600 mt-2 leading-snug">{block.source}</p>
+    </figure>
+  );
+}
+
+function PdfButtons({ item, library }) {
+  if (!item.pdfPath) return null;
+  return (
+    <div className="flex flex-wrap gap-3">
+      <a href={item.pdfPath} className="px-4 py-2 bg-white text-[#0E2841] text-sm font-semibold rounded-sm hover:bg-white/90 transition-colors">Read the PDF</a>
+      <a
+        href={item.downloadPath || item.pdfPath}
+        download
+        onClick={() => trackGoal("publication_download", { publication_type: library.goalType, publication_id: item.id })}
+        className="px-4 py-2 border border-white/70 text-white text-sm font-semibold rounded-sm hover:bg-white/10 transition-colors"
+      >
+        Download PDF
+      </a>
+    </div>
+  );
+}
+
+export default function PdfEdition({ item, edition, libraryKey }) {
+  const library = libraries[libraryKey];
+  const { cover } = edition;
+
+  return (
+    <article className="bg-neutral-100 pb-16" style={font}>
+      {/* Cover (page 1) */}
+      <header className="relative overflow-hidden text-[#F8FCFE]" style={{ backgroundColor: NAVY }}>
+        <img
+          src={cover.src}
+          width={cover.width}
+          height={cover.height}
+          alt={cover.alt}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_35%]"
+        />
+        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(14,40,65,0) 25%, rgba(14,40,65,0.75) 62%, ${NAVY} 100%)` }} aria-hidden="true" />
+        <div className="relative max-w-[1100px] mx-auto px-6 md:px-12 pt-56 md:pt-80 pb-8">
+          <span className="inline-block border border-[#F8FCFE]/90 px-2.5 py-1 text-xs mb-5">{cover.tag}</span>
+          <h1 className="text-4xl md:text-[3.25rem] font-bold leading-[1.12] max-w-3xl">{edition.headline}</h1>
+          <div className="mt-10 border-t border-[#F8FCFE]/80 pt-3 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm">
+              {cover.footer}
+            </p>
+            <img src="/ais-logo-white.svg" alt="ESCP Alternative Investment Society" width="34" height="34" className="h-7 w-auto" />
+          </div>
+          {item.pdfPath && <div className="mt-6"><PdfButtons item={item} library={library} /></div>}
+        </div>
+      </header>
+
+      {/* Pages 2 to 8 as one long page */}
+      <div className="max-w-[1100px] mx-auto md:mt-10 bg-white md:shadow-sm">
+        <div className="hidden md:block px-12 py-5" style={{ backgroundColor: NAVY }}>
+          <p className="text-[#F8FCFE] text-xl md:text-[1.7rem] font-bold leading-tight" aria-hidden="true">{edition.headline}</p>
+        </div>
+
+        <div className="px-6 md:px-12 pt-10 pb-6">
+          <div className="pdf-columns text-[15px] leading-[1.5] text-black">
+            {edition.sections.map((section) => (
+              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24">
+                <h2 id={`${section.id}-title`} className="text-[15px] font-bold text-black pdf-keep-with-next">{section.title}</h2>
+                {section.blocks.map((block, i) =>
+                  block.type === "figure"
+                    ? <Figure key={i} block={block} />
+                    : <p key={i} className="mb-[1.2em] text-justify hyphens-auto">{block.text}</p>,
+                )}
+              </section>
+            ))}
+          </div>
+        </div>
+
+        {/* Authors (page 8) */}
+        <section aria-labelledby="authors-title" className="px-6 md:px-12 pb-12">
+          <h2 id="authors-title" className="sr-only">Authors</h2>
+          <div className="border-t border-neutral-400 pt-10">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-8 max-w-[760px] mx-auto">
+              {edition.authors.map((a) => (
+                <li key={a.name} className="flex items-center gap-5">
+                  <img src={a.photo} alt="" width="96" height="96" loading="lazy" decoding="async" className="w-24 h-24 object-cover grayscale rounded-md bg-neutral-200" />
+                  <div>
+                    <p className="text-[13px] font-bold text-black">{a.name}</p>
+                    <p className="text-[12px] italic text-neutral-700">{a.role}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Not in the PDF: sources and the usual disclaimer, kept small */}
+        <section id="sources" aria-labelledby="sources-title" className="px-6 md:px-12 pb-12">
+          <div className="border-t border-neutral-300 pt-6 text-[12px] text-neutral-600 leading-relaxed">
+            <details>
+              <summary id="sources-title" className="cursor-pointer text-neutral-800 font-semibold">Sources</summary>
+              <ol className="mt-3 space-y-1 list-decimal pl-5">
+                {edition.sources.map((s) => (
+                  <li key={s.id}>
+                    {s.url ? <a href={s.url} className="underline underline-offset-2 hover:text-black" rel="noopener" target="_blank">{s.title}</a> : s.title}
+                    {s.publisher && <>, {s.publisher}</>}
+                    {s.date && <>, {s.date}</>}
+                  </li>
+                ))}
+              </ol>
+            </details>
+            <p className="mt-4">{edition.disclaimer}</p>
+          </div>
+        </section>
+      </div>
+    </article>
+  );
+}

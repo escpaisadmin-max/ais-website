@@ -8,6 +8,7 @@ import { trackGoal } from "../../lib/analytics.js";
 import { divisionFor, libraries, publicationPath } from "../../lib/publications.js";
 import { DotPlot, FallbackFigure, PriceIndexChart } from "./charts.jsx";
 import ScenarioExplorer from "./ScenarioExplorer.jsx";
+import PdfEdition from "./PdfEdition.jsx";
 import ChipExplorer from "./chips/ChipExplorer.jsx";
 import SystolicArray from "./chips/SystolicArray.jsx";
 
@@ -159,6 +160,7 @@ function Section({ section, edition }) {
 }
 
 export default function WebEdition({ item, edition, libraryKey }) {
+  if (edition.layout === "pdf") return <PdfEdition item={item} edition={edition} libraryKey={libraryKey} />;
   const library = libraries[libraryKey];
   const division = divisionFor(item);
   const more = library.items.filter((o) => o.id !== item.id && o.department === item.department).slice(0, 3);

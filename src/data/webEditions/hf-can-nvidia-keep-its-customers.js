@@ -27,6 +27,17 @@ export default {
     issue: null,
   },
 
+  // Rendered to look like the PDF (Max, 6 Dec 2026): cover, page header band, two justified
+  // columns, the PDF's own figures and the authors grid. See components/web-edition/PdfEdition.jsx.
+  layout: "pdf",
+  cover: {
+    src: `${base}/cover.webp`,
+    width: 1920,
+    height: 1190,
+    alt: "Nvidia headquarters in Santa Clara at dusk, with the Nvidia sign in front of the building",
+    tag: "Hedge Funds",
+    footer: "Newsletter (28) | 05.12.2026",
+  },
   issueLabel: "Newsletter (28)",
   headline: "Jensen is back, but can Nvidia keep its customers?",
   dek: "Nvidia lost its chief executive and more than 40% of its market value, brought him back, and now confronts a harder question: its biggest buyers are building their own chips.",
@@ -86,90 +97,176 @@ export default {
     "At $138.81 the market is already pricing in severe damage: Nvidia needs only 28% of our $1.15tn base case 2030 market at a 20x exit multiple (or 45% at 12x), leaving only our bear case below what the stock implies.",
   ],
 
+  // Text of the PDF (5 December 2026), with the factual corrections listed in `corrections`.
   sections: [
     {
-      id: "what-happened",
-      nav: "What happened",
-      eyebrow: "1. Introduction",
-      title: "Two months that cost Nvidia over 40% of its value",
-      blocks: [
-        { type: "p", text: "Even before its boardroom crisis erupted, Nvidia's shares had been sliding from their early October peak as investors questioned whether hyperscalers were overspending on AI infrastructure. On 12 November 2026, the sell-off turned acute when Nvidia announced the immediate resignation of Jensen Huang as chief executive, president and director. His exit followed reports of extramarital affairs, including one with Alice Huang, a former executive at Singapore cloud operator Megaspeed whom US officials, according to The New York Times, suspected of ties to Chinese intelligence (US agencies reportedly differed on the assessment, and Nvidia has called earlier chip-diversion claims against Megaspeed debunked). Five days later, Nvidia reported record quarterly revenue of $115.8bn. The shares kept falling anyway, a blunt reminder of how tightly the market ties Nvidia's value to its founder." },
-        { type: "p", text: "The board unanimously reinstated Mr Huang on 22 November (announced the next day), sparking a 31.5% rally that did not last. Closed-door House testimony on 1 December and a public Senate hearing on 3 December kept Washington focused on export controls and governance. After the close on 4 December, Nvidia filed Form NT 10-Q delaying its quarterly report, disclosing material weaknesses in internal financial controls alongside an open board probe." },
-        { type: "p", text: "That leaves investors with a sharper question than governance alone. Nvidia's underlying business is still extraordinarily profitable, but its largest customers are racing to build their own chips. Below we look at how Nvidia makes its money, how far custom silicon has actually come, how hedge funds were positioned entering the shock, and what $138.81 implies for 2030." },
-      ],
+      "id": "introduction",
+      "nav": "Introduction",
+      "title": "(1) Introduction",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In today’s newsletter, we cover how Nvidia lost its chief executive and over 40% of its market value, reinstated him, and now faces a deeper governance and competitive test with its biggest customers."
+        },
+        {
+          "type": "p",
+          "text": "Since early October, Nvidia’s share price had been sliding as investors grew concerned that hyperscalers were overspending on AI infrastructure. On 12 November 2026, Nvidia announced the immediate resignation of CEO Jensen Huang from his roles as CEO, president, and board member. The exit followed reports of extramarital affairs, including with Alice Huang, a former executive at Megaspeed whom US officials, according to The New York Times, suspected of being a Chinese intelligence asset (assessments within the US government differ). Five days later, Nvidia posted record quarterly revenue of $115.8bn, yet the stock kept falling, underscoring how closely investors tie Nvidia’s outlook to Huang. The board unanimously reinstated Huang on 22-23 November, sparking a sharp rally, but scrutiny soon returned: after closed-door House testimony on 1 December and a public Senate hearing on 3 December, Nvidia delayed its Q3 10-Q filing on 4 December and disclosed material weaknesses in internal financial-reporting controls alongside an open board probe."
+        },
+        {
+          "type": "p",
+          "text": "The underlying business is still extraordinarily profitable, yet it depends on a small group of customers building their own chips. In this issue, we examine how Nvidia makes its money, how far its customers’ custom-silicon efforts have come, how the market and hedge funds reacted over the past two months, and three 2030 scenarios for Nvidia. The key question is whether this episode is a governance overhang, or the catalyst that accelerates customers’ shift to their own chips."
+        }
+      ]
     },
     {
-      id: "franchise",
-      nav: "The franchise",
-      eyebrow: "2. The franchise",
-      title: "How Nvidia makes its money",
-      blocks: [
-        { type: "p", text: "Nvidia long ago outgrew its roots in gaming chips to become the default supplier of AI computing infrastructure, selling graphics processing units (GPUs), networking gear and full data center racks. In Q3 FY27, revenue doubled (+103% year on year) to $115.8bn. Data Center alone brought in $107.6bn, up 110% and accounting for 93% of the business." },
-        { type: "p", text: "Margins are just as unusual for a hardware maker. Gross margin reached 74.8% in Q3, up from 73.4% a year earlier on a richer mix of Blackwell Ultra systems, meaning Nvidia pockets nearly three quarters of every revenue dollar after direct manufacturing costs. Insatiable compute demand, tight integration between hardware and software, and the rollout of its next generation Vera Rubin platform (generally available on AWS from 1 December) have so far kept pricing power intact." },
-        { type: "p", text: "The catch is who writes the cheques. Three direct customers accounted for 14%, 11% and 11% of Q3 revenue (36% combined). Nvidia withholds their names, yet the big cloud hyperscalers (Microsoft, Google, Amazon and Meta) dominate AI capex, and every one of them is designing silicon to cut its Nvidia bill." },
-        { type: "p", text: "What keeps them from walking away is CUDA, Nvidia's software platform and developer libraries. Most AI models and engineering workflows were built on CUDA first; switching to rival silicon means rewriting code, re-tuning performance and accepting operational risk. Cheaper hardware alone rarely clears that bar." },
-      ],
+      "id": "franchise",
+      "nav": "The Franchise",
+      "title": "(2) The Franchise",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nvidia has transformed its business from supplying gaming chips to supplying the computing infrastructure for the AI boom. Its portfolio spans graphics processing units (GPUs), networking equipment, and integrated data center systems used to train and run AI models. In Q3 FY27, Nvidia generated $115.8bn in revenue, up 103% year-on-year to a new record. Accounting for 93% of total revenue, its Data Center business alone generated $107.6bn, up 110% year-on-year."
+        },
+        {
+          "type": "p",
+          "text": "Equally impressive are Nvidia’s profitability figures. Its Q3 FY27 gross margin reached 74.8%, meaning it retained nearly three-quarters of revenue after direct production costs, up from 73.4% a year earlier on a higher mix of Blackwell Ultra systems. Strong AI compute demand, its integrated hardware and software stack, and the rollout of its next-generation Vera Rubin platform (which reached general availability on AWS on 1 December) continue to support its pricing power."
+        },
+        {
+          "type": "p",
+          "text": "Yet this success comes with high customer concentration. In Q3 FY27, three direct customers represented 14%, 11%, and 11% of total revenue. Although Nvidia does not disclose their names, hyperscalers such as Microsoft, Google, Amazon, and Meta are the primary buyers of AI infrastructure, and every one of them is developing its own custom chips."
+        },
+        {
+          "type": "p",
+          "text": "Nvidia’s strongest competitive moat is its CUDA software ecosystem, which provides tools and libraries for its GPUs to developers. Switching to alternative chips requires major software adjustments, testing, and engineering resources, creating a lock-in effect that makes lower hardware prices insufficient on their own."
+        },
+        {
+          "type": "p",
+          "text": "This creates a paradox: Nvidia’s largest customers are financing its exceptional growth while simultaneously developing their own chips. The central question is whether Nvidia’s hardware and software lead will hold as custom alternatives mature."
+        }
+      ]
     },
     {
-      id: "challengers",
-      nav: "The challengers",
-      eyebrow: "3. The challengers",
-      title: "Nvidia's biggest customers are building their own chips",
-      blocks: [
-        { type: "p", text: "The economics behind custom silicon are straightforward. By our estimate, roughly 60% of AI data center capex currently flows to Nvidia, which converts about 45% of total data center capex into its own gross profit. For hyperscalers spending tens of billions a year, financing a supplier's 75% gross margin is an obvious target." },
-        { type: "p", text: "Google is furthest ahead. Its Tensor Processing Unit (TPU) is a custom ASIC built purely for AI math, rented inside Google Cloud since early 2018. In April 2026 Google unveiled its eighth generation chips, the 8t for training and 8i for inference, followed on 9 November by variants for confidential computing (8tx) and long-context inference (8i Max). Developers are noticing: after Google released Gemini 4 Neon on 18 November, spending on Google's models on OpenRouter, a platform that routes developer traffic across rival AI models, overtook spending on Anthropic's for a day for the first time in 2026." },
-        { type: "p", text: "For years, Wall Street shrugged off TPUs because they stayed locked inside Google's own cloud. Bank of America analyst Vivek Arya pointed out that Google has built TPUs for over a decade while Nvidia's GPU sales still grew exponentially. That defence weakened sharply on 27 October 2026, when Oracle agreed to offer Google TPUs on Oracle Cloud Infrastructure (OCI) starting in 2027, the first time TPUs will run on a rival cloud." },
-        { type: "p", text: "Independent AI labs are committing at scale, too. Anthropic has used Google TPUs since at least 2023, expanded that relationship into a multigigawatt 2027 deal with Google and Broadcom, and expects $125bn to $150bn in additional TPU procurement costs between 2028 and 2031. Morgan Stanley estimates external TPU system sales could generate roughly $108bn in TPU-related revenue for Google in 2028. Just as important, Google open-sourced TorchTPU on 21 October 2026, giving developers a native PyTorch path onto TPUs and chipping away at CUDA's switching costs." },
-        { type: "p", text: "Every other hyperscaler is running a similar dual-track playbook, mostly co-designing chips with Broadcom or Marvell. Amazon's 1 December launch of Ergo, its open-weight reasoning model, shows the split clearly: AWS pretrained Ergo on Nvidia GPU clusters, post-trained it using a mix that included Trainium, and serves the standard model on Trainium3 ($1 per million input tokens and $3 per million output tokens, reaching up to 2,200 output tokens per second on its Trainium3SR preview). At the same event, AWS confirmed Trainium4 is on track for the second half of 2027 with 10x the compute and 5x the memory bandwidth of Trainium3 (ahead of its original 6x and 4x targets), while making Nvidia's Vera Rubin NVL72 systems generally available the very same day. Microsoft already runs heavy Copilot inference on Maia 200 ahead of Maia 300 in 2027, and Meta is co-designing MTIA 450 and 500 with Broadcom." },
-        { type: "p", text: "The volume is already visible in suppliers' earnings. Broadcom's AI semiconductor revenue jumped 221% year on year to $16.7bn in its fiscal Q3 2026 (ended 2 August; Q4 results are due 9 December). On 1 December, Marvell posted $3.16bn in Q3 FY27 revenue (+52% year on year), with Data Center up 75% to reach 84% of sales. Further out, ambitions such as Tesla and SpaceX's Texas Terafab campus (intended to manufacture Tesla's own inference chips) remain years from confirmed wafer volume, and Tesla's AI5 chip has slipped to mid 2027." },
-        { type: "p", text: "Inference is where Nvidia's pricing power is most exposed, because workloads are predictable and buyers benchmark strictly on cost per token. On SemiAnalysis's InferenceX benchmark (running Qwen3.5-397B at 100 output tokens per second per user), Google's Ironwood TPU modelled at $0.181 per million total tokens against $0.222 on Nvidia's B200 and $0.276 on B300, even though Nvidia still leads on raw throughput. Nvidia saw this coming early: in December 2025 it signed a $17bn licensing deal with low-latency inference startup Groq ($13.0bn paid at closing plus $4bn due within a year, per its 10-K; press reports put the total package near $20bn)." },
-        { type: "p", text: "On headline market share, Nvidia still towers over the field. Epoch AI estimates Nvidia's compute additions more than doubled (+109% year on year) in Q2 2026 to hold 62.5% of global additions, even as Google climbed from 13.7% to 25.4% over two years. Because custom chips take 1.5 to 3 years to move from design to gigawatt-scale deployment, today's numbers reflect hardware choices made in 2023 and 2024. The real test starts in 2027 and 2028 as external TPUs, Trainium4, Maia 300 and MTIA ramp together." },
-        { type: "p", text: "China remains a minor factor in deployed capacity today, with export-restricted Huawei and Cambricon at just 3.4% of tracked compute additions. Its engineering pipeline is another story: at ISSCC, the flagship global chip-design conference, China accounted for 96 accepted papers in 2026 (nearly double the US) and holds 124 of the 274 papers in the 2027 programme against 54 for the entire Americas. Closing the fabrication gap will take years, but hyperscaler ASICs scaling from 2027 alongside a deepening Chinese design base point in one direction for Nvidia's gross margins: down." },
-      ],
+      "id": "challengers",
+      "nav": "The Challengers",
+      "title": "(3) The Challengers",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Looking at the unit economics of building an AI data center, it is logical for Nvidia’s hyperscaler customers to design their own ASICs (Application-Specific Integrated Circuits: custom chips built specifically for AI workloads, unlike general-purpose GPUs) and stop financing Nvidia’s margins. In the current market, 60% of all datacenter CapEx goes to Nvidia, which in turn converts 45% of all datacenter CapEx into gross profit."
+        },
+        {
+          "type": "p",
+          "text": "Unlike a GPU, which is a general-purpose chip handling graphics, simulation, and broader compute, Google’s Tensor Processing Unit (TPU) is a custom ASIC designed purely for the matrix math inside AI models. Google is furthest ahead in custom silicon, having rented TPUs inside its own cloud since early 2018 and now moving to sell them externally. Its eighth-generation TPUs, the 8t (for training large language models) and 8i (for inference, the active serving of AI models), were announced in April 2026 and joined on 9 November by specialized variants for confidential workloads (8tx) and long-context inference (8i Max). On 2 December, Google also rolled out Gemini 4 Live and Live Translate on its in-house stack, underscoring its ability to ship low-latency flagship models without relying solely on Nvidia hardware."
+        },
+        {
+          "type": "p",
+          "text": "Because custom chips operated mostly inside Google’s own cloud for years, analysts have been quick to dismiss the threat to Nvidia’s compute lead. Bank of America analyst Vivek Arya, for example, has noted that Google has built TPUs for over a decade while Nvidia’s GPU business still scaled exponentially. That argument is harder to sustain now that TPUs are leaving Google Cloud: in October 2026, Oracle became the first rival cloud provider to agree to offer Google TPUs via Oracle Cloud Infrastructure (OCI) from 2027. External AI labs are committing too. Anthropic has used Google TPUs since at least 2023, expanded that partnership into a multigigawatt 2027 deal with Google and Broadcom, and expects $125-150bn in additional TPU procurement costs for 2028-31. Driven by this external demand, Morgan Stanley estimates that selling TPU systems to outside customers could bring Google $108bn of TPU-related revenue in 2028. In October 2026, Google also open-sourced TorchTPU (a native PyTorch backend for TPUs), lowering the switching cost for developers moving off Nvidia."
+        },
+        {
+          "type": "p",
+          "text": "Other hyperscalers are pursuing the same dual-track strategy, generally using Broadcom and Marvell as co-design partners. Amazon’s 1 December launch of Ergo, its open-weight reasoning model, illustrates the split: Amazon pretrained Ergo on AWS GPU clusters, post-trained it on a mix including Trainium, and serves the standard model on Trainium3 ($1 per million input tokens and $3 per million output tokens, with up to 2,200 output tokens per second on its Trainium3SR preview). At the same event, AWS said Trainium4 is on track for H2 2027 with upgraded specifications (10x compute and 5x memory bandwidth versus Trainium3), while making Nvidia’s Vera Rubin NVL72 systems generally available the same day. Microsoft runs significant Copilot inference on Maia 200 ahead of Maia 300 in 2027, and Meta is co-designing MTIA 450 and 500 with Broadcom. Co-design suppliers are already seeing the volume: Broadcom’s AI chip revenue jumped 221% year-on-year to $16.7bn in its fiscal Q3 2026 (quarter ended 2 August; Q4 FY26 results due 9 December), and on 1 December Marvell posted $3.16bn in Q3 FY27 revenue (+52% year-on-year), with Data Center up 75% to 84% of sales. Longer-dated US manufacturing ambitions, such as Tesla and SpaceX’s Texas Terafab campus, remain years from confirmed wafer volume, and Tesla’s own AI5 chip has slipped to mid-2027."
+        },
+        {
+          "type": "p",
+          "text": "Inference is where Nvidia is most exposed, as workloads are predictable and buyers care most about cost per token. On SemiAnalysis’s InferenceX benchmark (running Qwen3.5-397B at 100 output tokens per second per user), Google’s Ironwood TPU modeled $0.181 per million total tokens versus $0.222 on Nvidia’s B200 and $0.276 on B300, though Nvidia still leads on raw throughput and at some latency points. Nvidia had already moved on inference in December 2025, signing a $17bn licensing deal with Groq, a startup focused on low-latency inference. Headline share still looks strong: Epoch AI estimates Nvidia’s compute additions more than doubled (+109% year-on-year) in Q2 2026 to hold 62.5%, even as Google rose from 13.7% to 25.4% over two years. Because custom chips take 1.5 to 3 years from design to gigawatt-scale deployment, today’s figures reflect 2023-24 decisions; the real test arrives with the 2027-28 ramp of external TPUs, Trainium4, Maia 300, and MTIA."
+        },
+        {
+          "type": "p",
+          "text": "China remains far behind in deployed capacity, with politically restricted Huawei and Cambricon at just 3.4% of tracked compute additions today, yet its design pipeline is expanding rapidly. At ISSCC, the premier global chip-design conference, China accounted for 96 accepted papers in 2026, nearly double the US, and has 124 of the 274 papers in the 2027 programme against 54 for the whole Americas. Closing the manufacturing gap may take years, but hyperscaler ASICs scaling from 2027 alongside a growing Chinese design base put steady pressure on Nvidia’s pricing power and gross margins."
+        }
+      ]
     },
     {
-      id: "shock",
-      nav: "The shock",
-      eyebrow: "4. The shock and the positioning",
-      title: "A three step sell-off and a fragile rebound",
-      blocks: [
-        { type: "p", text: "On 6 October 2026, Nvidia closed at an all-time high of $239.24. Roughly six and a half weeks later, nearly half its market value was gone after three successive blows: a post-midterm chip sell-off (-9.3% on 5 November), a governance crisis (a board probe on 8 November followed by Mr Huang's resignation on 12 November), and reports of an SEC accounting probe on 20 November that drove shares down 14% to $125.53 despite record Q3 earnings three days earlier, wiping out roughly $2.7tn in market value." },
-        { type: "chart", ref: "priceIndex" },
-        { type: "p", text: "Mr Huang's reinstatement triggered a 31.5% surge to $165.05 on 23 November, Nvidia's biggest single-day gain since 2003, but the relief faded quickly. By 4 December the shares had slid another 15.9% to $138.81 (roughly $3.34tn market cap, 42% below peak) as congressional scrutiny widened. Mr Huang gave closed-door House testimony on 1 December (the transcript, released on 4 December, showed limited recall of Megaspeed due diligence) and faced the Senate Banking Committee on 3 December. After the 4 December close, Nvidia filed Form NT 10-Q pushing its Q3 filing to roughly 9 December and disclosing material internal control weaknesses alongside ongoing board and export-control inquiries. Because that filing landed after the bell, the $138.81 price used in this issue does not yet reflect it." },
-        { type: "p", text: "Valuation multiples show how sharply investors singled out Nvidia. From nearly 20x forward earnings at its October peak (versus Broadcom at 24x), Nvidia compressed to 10.4x on 20 November while Broadcom held 19.4x and the S&P 500 traded at 17.1x; by 4 December, Nvidia sat at 11.5x against Broadcom's 20.3x." },
-        { type: "chart", ref: "forwardPE" },
-        { type: "p", text: "Institutional positioning going into the shock was divided. Q3 13F filings (snapshots as of 30 September, a week before the peak) show Renaissance Technologies had exited almost its entire stake and Bridgewater had trimmed 30%, while Tiger Global and Coatue added and Third Point opened a new position. Because 13Fs disclose only long US equity stakes on a 45-day lag, they show who walked into the storm, not who traded it. Short sellers, meanwhile, booked roughly $13.7bn in mark-to-market gains over the final seven days of the drop before giving back about $12bn on Mr Huang's return." },
-      ],
+      "id": "shock",
+      "nav": "The Shock and the Positioning",
+      "title": "(4) The Shock and the Positioning",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 6 October 2026, Nvidia closed at an all-time high of $239.24 a share. About six and a half weeks later, it had lost nearly half its value in a three-step sell-off: a post-midterm semiconductor pullback (-9.3% on 5 November), a governance crisis (board probe on 8 November; Huang’s resignation on 12 November), and reports of an SEC accounting probe on 20 November that sent the stock down 14% to $125.53 despite record Q3 results on 17 November, erasing roughly $2.7tn in market value."
+        },
+        {
+          "type": "figure",
+          "n": 1,
+          "src": "/newsletters/web/hf-28/figure-1.webp",
+          "width": 1440,
+          "height": 780,
+          "caption": "Figure 1: Nvidia fell further than its rivals and lost ground again after Huang’s return",
+          "source": "Source: Nasdaq daily closes (6 October to 4 December 2026), own calculations. Rebased to 100 at the 6 October record close.",
+          "alt": "Line chart of Nvidia, Broadcom, AMD and the SMH chip ETF rebased to 100 on 6 October 2026. By 4 December Nvidia stands at 58 (42% below its peak), against Broadcom 84, the chip ETF 70 and AMD 69. Annotations mark Huang's resignation on 12 November, the reported SEC probe on 20 November (47.5% below peak) and his reinstatement on 23 November (+31.5% in one day)."
+        },
+        {
+          "type": "p",
+          "text": "The rebound proved fragile. On 22-23 November, Nvidia’s board unanimously reinstated Huang, lifting the stock 31.5% in one day to $165.05 (its biggest gain since 2003). By 4 December, however, shares fell another 15.9% to $138.81 (roughly $3.34tn market cap, 42% below peak) as scrutiny widened (Figure 1). Huang gave closed-door House testimony on 1 December (transcript released 4 December, noting chip-diversion reports and limited recall of Megaspeed diligence) and testified to Senate Banking on 3 December. After the 4 December close, Nvidia filed Form NT 10-Q delaying its Q3 filing (~9 December), disclosing material internal-control weaknesses and an open board and export-control probe."
+        },
+        {
+          "type": "p",
+          "text": "Multiples captured that Nvidia-specific discount. Forward P/E divides share price by consensus next-twelve-month earnings. From nearly 20x at its October peak (versus Broadcom at 24x; Figure 2), Nvidia compressed to 10.4x on 20 November while Broadcom held 19.4x and the S&P 500 traded at 18.3x; on 4 December, Nvidia sits at 11.5x versus Broadcom’s 20.3x."
+        },
+        {
+          "type": "p",
+          "text": "Hedge funds entered the shock split. In Q3 13F filings (as of 30 September), Renaissance Technologies had exited almost its entire stake and Bridgewater cut 30%, whereas Tiger Global and Coatue added and Third Point opened a new position. Across the market, short sellers made roughly $13.7bn in aggregate mark-to-market gains over the final seven days of the sell-off before losing around $12bn on Huang’s return."
+        },
+        {
+          "type": "figure",
+          "n": 2,
+          "src": "/newsletters/web/hf-28/figure-2.webp",
+          "width": 1440,
+          "height": 700,
+          "caption": "Figure 2: Nvidia dropped from near Broadcom’s multiple to barely half of it",
+          "source": "Source: Nasdaq daily closes through 4 December 2026; Nasdaq consensus EPS as of 13 November (via FourWeekMBA); FactSet for the S&P 500; own calculations. Earnings held fixed, so only the price moves.",
+          "alt": "Bar chart of forward P/E at the 6 October record close, the 20 November trough and the 4 December close: Nvidia 19.8x, 10.4x and 11.5x; Broadcom 24.0x, 19.4x and 20.3x; AMD 48.5x, 31.7x and 33.7x; a dashed line marks the S&P 500 at 18.3x."
+        }
+      ]
     },
     {
-      id: "outlook",
-      nav: "2030 scenarios",
-      eyebrow: "5. Five year outlook",
-      title: "What Nvidia's share price implies for 2030",
-      blocks: [
-        { type: "p", text: "To separate the governance shock from long-term fundamentals, we built three 2030 scenarios anchored on the size of the AI chip market and Nvidia's share of it. Stripping out networking and other segments, Nvidia's AI accelerator sales are tracking roughly $314bn this year. At an estimated 80% revenue share (matching Goldman Sachs's 79% forecast for 2026, and distinct from Epoch AI's 62.5% compute-addition share above), the AI chip market sits near $390bn today." },
-        { type: "p", text: "Our bear case puts the 2030 market at $800bn, drawn from TechInsights' January forecast. Since 2026 sales have already outrun that trajectory, it serves as a stress test: if custom silicon and AMD take 55%, Nvidia's 45% share produces $360bn in chip revenue, 34% below what its 75% growth outlook implies for next year alone. Our base case grows the market roughly 31% a year to $1.15tn with Nvidia holding 60% ($690bn), between Goldman Sachs's 54% estimate for 2028 and the low end of Bloomberg Intelligence's 70% to 75% range. Our bull case adopts AMD's $1.5tn market forecast (an optimistic benchmark from a competitor) with Nvidia keeping 70% ($1.05tn). Because custom chips cap pricing even where Nvidia keeps the account, we model gross margins sliding from 74.8% today to 60%, 68% and 73% across the three cases." },
-        { type: "model", ref: "scenarios", explorer: false },
-        { type: "p", text: "At $138.81, the market is already discounting far worse than our base case. Using a 12% discount rate (a 5.08% 10-year US Treasury yield on 3 December plus Damodaran's 4.41% equity risk premium multiplied by a 1.52 semiconductor beta), crediting 2027 to 2030 shareholder cash flows, and applying Nvidia's October peak multiple of 20x to 2030 earnings, Nvidia needs only 28% of our base case market (barely 4% cumulative chip sales growth over four years) to justify today's price. Even at a depressed 12x exit multiple, it needs roughly 45% of the base case market (about $520bn), still well below our 60% base case and well above our $360bn bear case." },
-        { type: "p", text: "Goldman Sachs's November model tells a similar story: at $138.81, Nvidia trades at 7.7x Goldman's 2027 EPS forecast ($18.00) and 9.8x its zero-growth 2028 bear case ($14.12). Those multiples sit lower than the 11.5x forward P/E above because Goldman's earnings estimates run well ahead of 13 November consensus. Even after docking Nvidia 20 points of market share and seven points of gross margin, $138.81 implies either severe customer defection or a durable legal and governance discount." },
-        { type: "h3", text: "Four signposts to watch" },
-        { type: "list", ordered: true, items: [
-          "2027 capex budgets from hyperscalers and neoclouds (CoreWeave, Nebius, Crusoe), due early next year.",
-          "Actual custom-chip volume: Broadcom's AI revenue (Q4 FY26 due 9 December), Marvell's Data Center growth, and external TPU and Trainium adoption.",
-          "Nvidia's gross margin, guided to trough at 71% to 72% in Q4 and recover to 72% to 73% next year.",
-          "The delayed Q3 10-Q and the outcome of the board, export-control and SEC inquiries.",
-        ] },
-      ],
+      "id": "outlook",
+      "nav": "Five-Year Outlook",
+      "title": "(5) Five-Year Outlook",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For an outlook beyond the recent sell-off, we built three 2030 scenarios based on the size of the AI chip market and Nvidia’s revenue share of it (Figure 3). Excluding networking and other segments, Nvidia’s AI accelerator sales are tracking roughly $314bn this year. At an estimated 80% revenue share (79% in Goldman Sachs’s 2026 forecast, distinct from Epoch AI’s 62.5% compute-addition share in Section 3), that implies an AI chip market of around $390bn today."
+        },
+        {
+          "type": "p",
+          "text": "In the bear case, the market reaches $800bn by 2030, based on TechInsights’ January forecast. Because 2026 sales have already outpaced its near-term trajectory, we treat it as a stress test: if custom chips and AMD take 55% of the market, Nvidia’s 45% share yields $360bn in chip revenue, 34% below what Nvidia’s 75% growth outlook implies for next year. In the base case, the market grows roughly 30% a year to $1.15tn, with Nvidia holding a 60% revenue share (between Goldman Sachs’s 54% forecast for 2028 and the low end of Bloomberg Intelligence’s 70-75% range). The bull case uses AMD’s $1.5tn market forecast with Nvidia keeping 70% share ($1.05tn). Because custom silicon can cap pricing even where Nvidia holds share, we assume gross margins decline from 74.8% today to 60%, 68%, and 73%."
+        },
+        {
+          "type": "p",
+          "text": "At the 4 December close of $138.81, the stock prices in steeper damage than our base case. Using a 12% discount rate (5.08% 10-year US Treasury yield as of 3 December plus Damodaran’s 4.41% equity risk premium times a 1.52 semiconductor beta), including 2027-30 shareholder cash flows, and applying Nvidia’s October peak multiple of 20x to 2030 earnings, Nvidia would need only about 28% of the base-case market (just 4% total chip-sales growth over four years) to justify $138.81. Even at a compressed 12x exit multiple, it would need roughly 45% of the base-case market (about $520bn), still well below our 60% base case and above the $360bn of our bear case."
+        },
+        {
+          "type": "figure",
+          "n": 3,
+          "src": "/newsletters/web/hf-28/figure-3.webp",
+          "width": 1456,
+          "height": 832,
+          "caption": "Figure 3: Only the bear case falls short of what the 4 December share price requires",
+          "source": "Source: Nvidia filings (incl. 4 Dec Form NT 10-Q); TechInsights; Bloomberg Intelligence; AMD; IDC; Goldman Sachs Research; FRED; NYU Stern (Damodaran); Nasdaq; AIS estimates.",
+          "alt": "Bar chart of Nvidia AI chip revenue by scenario in US$ bn: FY26E about 314 and FY27E about 550 in each case, then 2030 revenue of 360 (bear), 690 (base) and 1,050 (bull) against the revenue needed to justify $138.81 of 715, 326 and 240."
+        },
+        {
+          "type": "p",
+          "text": "Goldman Sachs’s November model points the same way: at $138.81, Nvidia trades at 7.7x its 2027 EPS forecast ($18.00) and 9.8x its zero-growth 2028 bear case ($14.12). Even if custom silicon costs Nvidia 20 points of share and seven points of margin, today’s price implies heavier customer defection or a lasting legal, control, and governance discount."
+        },
+        {
+          "type": "p",
+          "text": "Four signposts will determine which scenario plays out. First, 2027 capex plans from hyperscalers and neoclouds (such as CoreWeave, Nebius, and Crusoe), due early next year. Second, real custom-chip volumes: Broadcom’s AI revenue (Q4 FY26 due 9 December), Marvell’s Data Center growth, and external TPU and Trainium3/4 adoption. Third, Nvidia’s gross margin (guided to bottom at 71-72% in Q4 and recover to 72-73% next year). Fourth, the delayed Q3 10-Q and outcome of the board, export-control, and regulatory probes."
+        }
+      ]
     },
     {
-      id: "conclusion",
-      nav: "Conclusion",
-      eyebrow: "6. Conclusion",
-      title: "Nvidia will keep its customers; defending its margins is the real fight",
-      blocks: [
-        { type: "p", text: "Nvidia is unlikely to lose its biggest customers outright, especially in frontier model training, as AWS's simultaneous rollout of Vera Rubin alongside Trainium3 and Trainium4 illustrates. The real pressure falls on its 75% gross margin as predictable inference workloads shift onto custom silicon. Our bear case (45% of $800bn) yields $360bn in chip sales at a 60% margin; our base case reaches $690bn (60% of $1.15tn, 68% margin) and bull reaches $1.05tn (70% of $1.5tn, 73%). At $138.81, the stock implies just 28% base case share at 20x (45% at 12x), leaving only our bear case underwater. November's CEO shock has hardened into an active controls and compliance overhang; over the next two years, margins against external TPUs, Trainium4 in the second half of 2027, Maia 300 and MTIA will show whether the business cracks too." },
-      ],
-    },
+      "id": "conclusion",
+      "nav": "Conclusion",
+      "title": "(6) Conclusion",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Will Nvidia retain its biggest customers? Mostly yes, especially in frontier training, as AWS’s dual rollout of Vera Rubin alongside Trainium3/4 shows. The harder question is defending its 75% gross margin as inference shifts to custom silicon. Our bear case (45% of $800bn) leaves $360bn in chip sales at a 60% margin; our base case puts Nvidia at 60% of $1.15tn ($690bn, 68% margin) and bull at 70% of $1.5tn ($1.05tn, 73%). At $138.81, the market implies just 28% base-case share at 20x (45% at 12x), leaving only our bear case below what the stock prices in. November’s CEO shock has widened into an active controls and compliance overhang; over the next two years, margins against external TPUs, H2 2027 Trainium4, Maia 300, and MTIA will show whether fundamentals crack too."
+        }
+      ]
+    }
   ],
 
   timeline: {
@@ -391,24 +488,22 @@ export default {
 
   // Changes in this web edition against the 5 December PDF (mirror them in the PDF).
   corrections: [
-    "Alice Huang: attributed to The New York Times (29 October), with the note that assessments within the US government differ; \"former managing director\" changed to \"former executive\" (Megaspeed and Nvidia's own NT 10-Q use executive; her managing director stint ended in October 2023).",
-    "Broadcom: \"$16.7bn in Q2 2026\" relabelled as fiscal Q3 2026 (quarter ended 2 August).",
-    "Groq: $17bn kept (Nvidia FY26 10-K), with the timing fixed: the deal was signed in December 2025, so it predates the InferenceX gap rather than reacting to it.",
-    "Anthropic on TPUs: \"since late 2024\" changed to \"since at least 2023\" (announced November 2023).",
-    "Google Cloud TPUs: \"since late 2018\" changed to \"since early 2018\" (beta February 2018).",
-    "Oracle: offers Google TPUs on OCI from 2027; the release does not say Oracle buys 8t and 8i chips.",
-    "Morgan Stanley $108bn: described as TPU related revenue from external TPU system sales in 2028, as in the note.",
-    "TorchTPU: a native PyTorch backend for TPUs, open sourced on 21 October.",
-    "Trainium4: on track (not pushed) for the second half of 2027; MXFP4 dropped.",
-    "Terafab: it is meant to make Tesla inference chips; AI5 has slipped to mid 2027.",
-    "InferenceX: Nvidia leads on raw throughput.",
-    "ISSCC: counts are papers by affiliation (China 96 in 2026, 124 of 274 in the 2027 programme), not authors since 2023.",
-    "S&P 500 forward P/E on 20 November: FactSet gives 17.1x, not 18.3x.",
-    "\"Seven weeks later\" changed to about six and a half weeks; base case growth is about 31% a year, not 30%.",
-    "10-Q: the delay was flagged on the 17 November call; the NT 10-Q came after the 4 December close, so $138.81 does not reflect it.",
-    "Hedge fund section: 13F holdings are as of 30 September, before the sell-off; intro wording and a 13F caveat adjusted.",
-    "12x case: 45% is a share of the base case market (about $520bn), not the bear case.",
-    "Goldman multiples: noted that they use Goldman's EPS, not the consensus EPS behind the forward P/E chart.",
-    "Typo \"goes to to Nvidia\" fixed; \"datacenter\" unified to \"data center\".",
+    "Alice Huang: \"a former managing director at Megaspeed whom US intelligence officials suspect of ties to Chinese intelligence\" changed to \"a former executive at Megaspeed whom US officials, according to The New York Times, suspected of being a Chinese intelligence asset (assessments within the US government differ)\".",
+    "Typo \"goes to to Nvidia\" fixed.",
+    "Google Cloud TPUs: \"since late 2018\" changed to \"since early 2018\" (Cloud TPU beta, February 2018).",
+    "Oracle: \"agree to buy 8t and 8i chips to rent via OCI\" changed to \"agree to offer Google TPUs via OCI\" (the 27 October release names neither a purchase nor 8t/8i).",
+    "Anthropic: \"trained part of its models on Google TPUs since late 2024\" changed to \"used Google TPUs since at least 2023\" (announced November 2023).",
+    "Morgan Stanley $108bn: reworded to TPU related revenue from selling TPU systems to outside customers in 2028, as in the note.",
+    "TorchTPU: \"its TPU software layer comparable to CUDA\" changed to \"a native PyTorch backend for TPUs\".",
+    "Trainium4: \"pushed its Trainium4 target to H2 2027\" changed to \"said Trainium4 is on track for H2 2027\"; MXFP4 dropped (not in Amazon's release).",
+    "Broadcom: \"$16.7bn in Q2 2026\" changed to \"in its fiscal Q3 2026 (quarter ended 2 August)\".",
+    "Terafab: \"no disclosed link to Tesla's Q2 2027 AI5 chip target\" changed to \"Tesla's own AI5 chip has slipped to mid 2027\" (Terafab is meant to make Tesla inference chips).",
+    "InferenceX: \"Nvidia still leads at stricter latency settings\" changed to \"leads on raw throughput and at some latency points\".",
+    "Groq: \"Aware of that gap, Nvidia signed\" changed to \"Nvidia had already moved on inference in December 2025, signing\" (the deal predates the benchmark).",
+    "ISSCC: authors since 2023 changed to accepted papers by affiliation (China 96 in 2026; 124 of 274 in the 2027 programme against 54 for the Americas).",
+    "\"Seven weeks later\" changed to \"About six and a half weeks later\" (6 October to 20 November).",
+    "12x case: \"roughly 45% share, matching our bear case\" changed to \"roughly 45% of the base-case market (about $520bn) ... above the $360bn of our bear case\" (same percentage, different market size).",
+    "Number ranges written with a plain hyphen instead of an en dash (house style).",
+    "Not changed, needs the team: S&P 500 forward P/E on 20 November is 17.1x per FactSet Earnings Insight, not 18.3x (also in Figure 2).",
   ],
 };

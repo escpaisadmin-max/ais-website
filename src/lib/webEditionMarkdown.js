@@ -12,6 +12,7 @@ function blockMd(block, edition) {
   switch (block.type) {
     case "p": return `${block.text}\n`;
     case "h3": return `### ${block.text}\n`;
+    case "figure": return `![${block.alt}](${block.src})\n\n*${block.caption}. ${block.source}*\n`;
     case "callout": return `> **${block.label}.** ${block.text}\n`;
     case "list": return `${block.items.map((t, i) => `${block.ordered ? `${i + 1}.` : "-"} ${t}`).join("\n")}\n`;
     case "stats": return `${block.items.map((s) => `- **${s.value}**: ${s.label}${s.note ? ` (${s.note})` : ""}`).join("\n")}\n`;
