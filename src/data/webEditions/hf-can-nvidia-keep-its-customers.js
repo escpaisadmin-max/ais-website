@@ -31,10 +31,15 @@ export default {
   // columns, the PDF's own figures and the authors grid. See components/web-edition/PdfEdition.jsx.
   layout: "pdf",
   cover: {
-    src: `${base}/nvidia-headquarters-santa-clara.webp`,
-    width: 1920,
-    height: 1190,
-    alt: "Nvidia headquarters in Santa Clara at dusk, with the Nvidia sign in front of the building",
+    // Nvidia's original press photo (newsroom media assets, "NVIDIA Voyager"), 3240x2160. The deck
+    // carried a cropped, upscaled copy of the same shot, which looked soft on large screens.
+    src: `${base}/nvidia-headquarters-santa-clara-3240.webp`,
+    srcSet: [1280, 1920, 2560, 3240].map((w) => `${base}/nvidia-headquarters-santa-clara-${w}.webp ${w}w`).join(", "),
+    sizes: "100vw",
+    width: 3240,
+    height: 2160,
+    alt: "Nvidia headquarters in Santa Clara at dusk, with the Nvidia sign in front of the Voyager building",
+    credit: "Photo: NVIDIA",
     tag: "Hedge Funds",
     footer: "Newsletter (28) | 05.12.2026",
   },
@@ -57,7 +62,7 @@ export default {
     title: "Can Nvidia Keep Its Customers? GPUs vs Custom AI Chips | AIS",
     description: "Nvidia lost Jensen Huang and 42% of its value, then got him back. We examine Google TPUs, Trainium and Maia, and what $138.81 implies for 2030.",
     ogImage: `${base}/og.jpg`,
-    ogImageAlt: "Exploded 3D view of an AI accelerator package next to the headline Can Nvidia keep its customers?",
+    ogImageAlt: "Nvidia headquarters in Santa Clara at dusk with the headline Can Nvidia keep its customers?",
     keywords: ["Nvidia", "Jensen Huang", "custom AI chips", "Google TPU", "AWS Trainium", "Microsoft Maia", "Meta MTIA", "GPU vs TPU", "Nvidia valuation", "AI inference cost", "hedge funds"],
     section: "Hedge Funds",
   },
