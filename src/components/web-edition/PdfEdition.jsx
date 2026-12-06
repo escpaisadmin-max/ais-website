@@ -54,15 +54,18 @@ export default function PdfEdition({ item, edition, libraryKey }) {
       <header className="relative overflow-hidden text-[#F8FCFE]" style={{ backgroundColor: NAVY }}>
         <img
           src={cover.src}
+          srcSet={cover.srcSet}
+          sizes={cover.sizes}
           width={cover.width}
           height={cover.height}
           alt={cover.alt}
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_35%]"
+          className="absolute top-0 inset-x-0 w-full h-[min(66.667vw,1260px)] object-cover object-bottom"
         />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(14,40,65,0) 25%, rgba(14,40,65,0.75) 62%, ${NAVY} 100%)` }} aria-hidden="true" />
-        <div className="relative max-w-[1100px] mx-auto px-6 md:px-12 pt-56 md:pt-80 pb-8">
+        {/* Same framing as the PDF cover: the sign's logo stays clear above the headline, the lower sign fades into navy. */}
+        <div className="absolute top-0 inset-x-0 h-[min(66.667vw,1260px)]" style={{ background: `linear-gradient(to bottom, rgba(14,40,65,0) 70%, rgba(14,40,65,0.65) 85%, ${NAVY} 100%)` }} aria-hidden="true" />
+        <div className="relative max-w-[1100px] mx-auto px-6 md:px-12 pt-[min(56vw,1060px)] pb-8">
           <span className="inline-block border border-[#F8FCFE]/90 px-2.5 py-1 text-xs mb-5">{cover.tag}</span>
           <h1 className="text-4xl md:text-[3.25rem] font-bold leading-[1.12] max-w-3xl">{edition.headline}</h1>
           <div className="mt-10 border-t border-[#F8FCFE]/80 pt-3 flex flex-wrap items-center justify-between gap-4">
