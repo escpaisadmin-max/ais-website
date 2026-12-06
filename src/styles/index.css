@@ -135,3 +135,10 @@ body {
 @media (min-width: 1024px) {
   .breakout { position: relative; left: 50%; width: min(64rem, calc(100vw - 4rem)); transform: translateX(-50%); }
 }
+
+/* PDF style web editions: two justified columns like the printed page */
+@media (min-width: 768px) {
+  .pdf-columns { column-count: 2; column-gap: 2.75rem; }
+}
+.pdf-span-all { column-span: all; break-inside: avoid; }
+.pdf-keep-with-next { break-after: avoid; break-inside: avoid; }

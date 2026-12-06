@@ -55,7 +55,8 @@ const publicationPages = (libraryKey) => libraries[libraryKey].items.map((item) 
       title: edition.seo.title,
       description: edition.seo.description,
       image: { url: `${siteOrigin}${edition.seo.ogImage}`, type: "image/jpeg", width: 1200, height: 630, alt: edition.seo.ogImageAlt },
-      preloadImage: edition.heroImage?.src,
+      preloadImage: edition.cover?.src || edition.heroImage?.src,
+      preloadMedia: edition.cover ? null : "(min-width: 1024px)",
       lastmod: edition.dateModified,
       edition,
     });
@@ -172,7 +173,7 @@ function webEditionSchema(page) {
         inLanguage: "en",
         image: [
           { "@type": "ImageObject", url: `${siteOrigin}${edition.seo.ogImage}`, width: 1200, height: 630 },
-          ...(edition.heroImage ? [{ "@type": "ImageObject", url: `${siteOrigin}${edition.heroImage.src}`, width: edition.heroImage.width, height: edition.heroImage.height }] : []),
+          ...[edition.cover, edition.heroImage].filter(Boolean).map((img) => ({ "@type": "ImageObject", url: `${siteOrigin}${img.src}`, width: img.width, height: img.height })),
         ],
         articleSection: edition.seo.section,
         keywords: edition.seo.keywords.join(", "),

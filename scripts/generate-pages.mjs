@@ -49,7 +49,7 @@ for (const page of sitePages) {
     html = html.replace("</head>", '  <link rel="preload" as="image" href="/london-skyline.avif" type="image/avif" fetchpriority="high" />\n  </head>');
   }
   if (page.preloadImage) {
-    html = html.replace("</head>", `  <link rel="preload" as="image" href="${escape(page.preloadImage)}" fetchpriority="high" media="(min-width: 1024px)" />\n  </head>`);
+    html = html.replace("</head>", `  <link rel="preload" as="image" href="${escape(page.preloadImage)}" fetchpriority="high"${page.preloadMedia ? ` media="${page.preloadMedia}"` : ""} />\n  </head>`);
   }
   const output = new URL(`../dist${page.path === "/" ? "/index" : page.path}.html`, import.meta.url);
   await mkdir(dirname(fileURLToPath(output)), { recursive: true });
