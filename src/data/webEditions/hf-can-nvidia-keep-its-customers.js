@@ -31,7 +31,7 @@ export default {
   // columns, the PDF's own figures and the authors grid. See components/web-edition/PdfEdition.jsx.
   layout: "pdf",
   cover: {
-    src: `${base}/cover.webp`,
+    src: `${base}/nvidia-headquarters-santa-clara.webp`,
     width: 1920,
     height: 1190,
     alt: "Nvidia headquarters in Santa Clara at dusk, with the Nvidia sign in front of the building",
@@ -42,7 +42,7 @@ export default {
   headline: "Jensen is back, but can Nvidia keep its customers?",
   dek: "Nvidia lost its chief executive and more than 40% of its market value, brought him back, and now confronts a harder question: its biggest buyers are building their own chips.",
   datePublished: "2026-12-05",
-  dateModified: "2026-12-05",
+  dateModified: "2026-12-06",
   displayDate: "5 December 2026",
   dataAsOf: "Market data to the 4 December 2026 close",
   readingMinutes: 10,
@@ -188,7 +188,7 @@ export default {
         {
           "type": "figure",
           "n": 1,
-          "src": "/newsletters/web/hf-28/figure-1.webp",
+          "src": "/newsletters/web/hf-28/nvidia-share-price-vs-broadcom-amd-chip-etf-2026.webp",
           "width": 1440,
           "height": 780,
           "caption": "Figure 1: Nvidia fell further than its rivals and lost ground again after Huang’s return",
@@ -210,7 +210,7 @@ export default {
         {
           "type": "figure",
           "n": 2,
-          "src": "/newsletters/web/hf-28/figure-2.webp",
+          "src": "/newsletters/web/hf-28/nvidia-forward-pe-vs-broadcom-amd-2026.webp",
           "width": 1440,
           "height": 700,
           "caption": "Figure 2: Nvidia dropped from near Broadcom’s multiple to barely half of it",
@@ -239,7 +239,7 @@ export default {
         {
           "type": "figure",
           "n": 3,
-          "src": "/newsletters/web/hf-28/figure-3.webp",
+          "src": "/newsletters/web/hf-28/nvidia-2030-ai-chip-revenue-scenarios.webp",
           "width": 1456,
           "height": 832,
           "caption": "Figure 3: Only the bear case falls short of what the 4 December share price requires",
@@ -416,12 +416,12 @@ export default {
   ],
 
   authors: [
-    { name: "David Billiet", role: "Head of Hedge Funds", photo: "/team/david-billiet.jpg" },
-    { name: "Max Henkes", role: "Vice President & Hedge Fund Analyst", photo: "/team/max-henkes-2026.jpg" },
-    { name: "Annabel Howard", role: "Hedge Fund Analyst", photo: "/team/annabel-howard.jpg" },
-    { name: "Kian Adham", role: "Hedge Fund Analyst", photo: "/team/kian-adham.jpg" },
-    { name: "Linus Deecke", role: "Hedge Fund Analyst", photo: "/team/linus-deecke.jpg" },
-    { name: "Cian Michael Broderick", role: "Hedge Fund Analyst", photo: "/team/cian-michael-broderick.jpg" },
+    { name: "David Billiet", role: "Head of Hedge Funds", photo: "/team/david-billiet.jpg", linkedin: "https://www.linkedin.com/in/david-billiet/" },
+    { name: "Max Henkes", role: "Vice President & Hedge Fund Analyst", photo: "/team/max-henkes-2026.jpg", linkedin: "https://www.linkedin.com/in/maxhenkeshireme/" },
+    { name: "Annabel Howard", role: "Hedge Fund Analyst", photo: "/team/annabel-howard.jpg", linkedin: "https://www.linkedin.com/in/annabel-howard-040b53333/" },
+    { name: "Kian Adham", role: "Hedge Fund Analyst", photo: "/team/kian-adham.jpg", linkedin: "https://www.linkedin.com/in/kianadham" },
+    { name: "Linus Deecke", role: "Hedge Fund Analyst", photo: "/team/linus-deecke.jpg", linkedin: "https://www.linkedin.com/in/linusdeecke" },
+    { name: "Cian Michael Broderick", role: "Hedge Fund Analyst", photo: "/team/cian-michael-broderick.jpg", linkedin: "https://www.linkedin.com/in/cian-michael-broderick-687984349/" },
   ],
 
   disclaimer: "Written by student analysts of the ESCP Alternative Investment Society for educational purposes. It is not investment advice or a recommendation to buy or sell any security. Figures are as of the dates stated and may since have changed.",
