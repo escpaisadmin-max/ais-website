@@ -36,6 +36,7 @@ export const trackRecord = [
   { id: "general-catalyst", name: "General Catalyst", logo: "/logos/optimized/GeneralCatalyst.webp", logoWidth: 533, logoHeight: 187, eventSlug: null },
   { id: "deutsche-bank", name: "Deutsche Bank", logo: "/logos/optimized/DeutscheBank.webp", logoWidth: 1600, logoHeight: 364, eventSlug: null },
   { id: "jefferies", name: "Jefferies", logo: "/logos/optimized/Jefferies.webp", logoWidth: 1600, logoHeight: 392, eventSlug: null },
+  { id: "qatalyst", name: "Qatalyst Partners", logo: "/logos/QatalystPartners.svg", logoWidth: 196, logoHeight: 70, eventSlug: null },
   { id: "lincoln", name: "Lincoln International", logo: "/logos/optimized/LincolnInternational.webp", logoWidth: 399, logoHeight: 70, eventSlug: null },
   { id: "bcg", name: "BCG", logo: "/logos/optimized/BCG.webp", logoWidth: 265, logoHeight: 108, eventSlug: null },
   { id: "advent", name: "Advent", logo: "/logos/optimized/Advent.webp", logoWidth: 400, logoHeight: 34, eventSlug: null },
