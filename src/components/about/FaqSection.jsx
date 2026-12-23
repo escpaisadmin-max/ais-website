@@ -27,7 +27,7 @@ const questions = [
         offer (<a href="#join" className={linkClassName}>how we recruit</a>).
         Members and alumni have worked at or are incoming at firms including
         Blackstone, Morgan Stanley, EQT, Rothschild &amp; Co, UBS, Bain &amp;
-        Company, Jefferies, Ardian and Hines. In 2026 AIS visited EQT Real
+        Company, Ardian and Hines. In 2026 AIS visited EQT Real
         Estate, Permira, Nordic Capital and Dartmouth Partners in London during
         its <a href="/events" className={linkClassName}>London Finance Tour</a>,
         and it publishes the <a href="/founder-report" className={linkClassName}>ESCP
