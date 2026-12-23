@@ -24,8 +24,7 @@ export default function AboutPreview() {
             Entry is selective: each division recruits its own analysts through a written
             application and interviews, and historically between 1% and 4% of applicants
             receive an offer. Members and alumni have worked at or are incoming at firms including
-            Blackstone, Morgan Stanley, EQT, Rothschild &amp; Co, UBS, Bain &amp; Company, Jefferies,
-            Ardian and Hines.
+            Blackstone, Morgan Stanley, EQT, Rothschild &amp; Co, UBS, Bain &amp; Company, Ardian and Hines.
           </p>
           <Link
             to="/about#join"
